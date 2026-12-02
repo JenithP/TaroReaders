@@ -7,7 +7,7 @@
 import { READERS } from './readers/readers.js';
 
 const CREDIT = 2000, SIGNUP = 10000;
-const PHOTO_EXTS = ['jpg', 'png', 'webp', 'jpeg'];
+const PHOTO_EXTS = ['webp', 'png', 'jpg', 'jpeg'];
 const $ = (s) => document.querySelector(s);
 const esc = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const won = (n) => Number(n || 0).toLocaleString('ko-KR');
