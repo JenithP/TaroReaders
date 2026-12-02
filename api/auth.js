@@ -12,9 +12,8 @@
 //     네이버 개발자센터 → Callback URL: https://<도메인>/api/auth/naver
 //     제공 정보: 이름, 이메일, 휴대전화번호 (네이버는 주소를 주지 않는다)
 import crypto from 'node:crypto';
-import { getAuth } from 'firebase-admin/auth';
 import { db, FieldValue } from '../lib/ig/store.js';
-import { normPhone, cookie } from '../lib/member.js';
+import { normPhone, cookie, createCustomToken } from '../lib/member.js';
 
 const back = (res, q) => { res.setHeader('Cache-Control', 'no-store'); res.redirect(302, '/?' + q); };
 
@@ -102,7 +101,7 @@ export default async function handler(req, res) {
       });
       tx.set(ref, patch, { merge: true });
     });
-    const token = await getAuth().createCustomToken(uid, { provider: p });
+    const token = createCustomToken(uid, { provider: p });
     res.setHeader('Set-Cookie', [
       'bt_st=; Path=/api/auth; Max-Age=0; HttpOnly; Secure; SameSite=Lax',
       `bt_ct=${token}; Path=/api/member; Max-Age=300; HttpOnly; Secure; SameSite=Lax`,
