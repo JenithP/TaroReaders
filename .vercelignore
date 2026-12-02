@@ -9,3 +9,4 @@ major_*.png
 minor_*.png
 profile.png
 .claude/
+readers/*.txt

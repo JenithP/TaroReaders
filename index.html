@@ -469,8 +469,166 @@ body{
 #fade.in{opacity:1}
 
 /* ── responsive ── */
+
+/* ── TOP BAR / 방문 수 ── */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:60;height:52px;display:flex;align-items:center;gap:10px;
+  padding:0 16px;background:rgba(10,4,26,.86);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,168,76,.25)}
+.tb-logo{font-family:'Cinzel','Nanum Myeongjo',serif;color:var(--gold2);text-decoration:none;font-size:.95rem;letter-spacing:.06em;white-space:nowrap;cursor:pointer;background:none;border:0}
+.tb-menu{display:flex;gap:4px;margin-left:6px}
+.tb-menu button{background:none;border:1px solid transparent;color:rgba(232,223,200,.75);font-family:'Hahmlet',serif;font-size:.8rem;
+  padding:6px 10px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.tb-menu button.on{border-color:var(--gold);color:var(--gold2);background:rgba(201,168,76,.1)}
+.tb-menu button.readers-tab{font-family:'Cinzel',serif;letter-spacing:.03em}
+.tb-account{margin-left:auto;background:rgba(201,168,76,.12);border:1px solid var(--gold);color:var(--gold2);border-radius:20px;
+  padding:6px 12px;font-family:'Hahmlet',serif;font-size:.78rem;cursor:pointer;white-space:nowrap}
+.visit-bar{position:fixed;top:52px;left:0;right:0;z-index:59;height:28px;display:flex;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(90deg,rgba(45,16,84,.92),rgba(26,9,51,.92),rgba(45,16,84,.92));border-bottom:1px solid rgba(201,168,76,.18);
+  font-size:.74rem;color:rgba(232,223,200,.8);letter-spacing:.04em}
+.visit-bar b{color:var(--gold2);font-size:.86rem;font-variant-numeric:tabular-nums}
+.visit-bar .live{display:inline-block;width:7px;height:7px;border-radius:50%;background:#7CFF9B;margin-right:6px;box-shadow:0 0 8px #7CFF9B;animation:livePulse 1.6s ease-in-out infinite}
+@keyframes livePulse{0%,100%{opacity:1}50%{opacity:.35}}
+.section{padding-top:84px}
+
+/* ── 카드 직접 뽑기 ── */
+.pick-wrap{width:100%;max-width:980px;display:flex;flex-direction:column;align-items:center;padding:8px 0 24px}
+.pick-title{font-family:'Nanum Myeongjo',serif;color:var(--gold2);font-size:1.12rem;text-align:center;margin-bottom:6px;padding:0 12px}
+.pick-sub{font-size:.8rem;color:var(--accent);text-align:center;margin-bottom:14px;padding:0 12px;line-height:1.7}
+.pick-slots{display:flex;gap:14px;margin-bottom:6px}
+.pick-slot{width:54px;height:88px;border:1px dashed rgba(201,168,76,.45);border-radius:7px;display:flex;align-items:center;justify-content:center;
+  font-size:.9rem;color:rgba(232,223,200,.35);transition:all .3s}
+.pick-slot.filled{border:1px solid var(--gold2);background:var(--purple2);color:var(--gold2);box-shadow:0 0 14px rgba(201,168,76,.45)}
+.pick-slot-lbl{font-size:.64rem;color:var(--accent);text-align:center;margin-top:4px;letter-spacing:.1em}
+.pick-stage{position:relative;width:100%}
+.pick-track{width:100%;height:270px;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-x;cursor:grab}
+.pick-track::-webkit-scrollbar{display:none}
+.pick-rail{display:flex;align-items:flex-start;height:100%;padding:70px 0 0;width:max-content}
+.pick-pad{flex:0 0 auto;width:50vw}
+.pick-card{position:relative;flex:0 0 auto;width:82px;height:142px;margin-right:-42px;border-radius:8px;border:1px solid var(--gold);background:var(--purple2);
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.55);transform-origin:50% 120%;
+  transition:box-shadow .2s,border-color .2s;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;will-change:transform}
+.pick-card .card-back-design{font-size:18px;pointer-events:none}
+.pick-card.focus{border-color:var(--gold2)}
+.pick-card.sel{border:2px solid var(--gold2);box-shadow:0 0 26px rgba(232,208,138,.75),0 6px 18px rgba(0,0,0,.6)}
+.pick-card .pick-no{position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:var(--gold);color:#140a24;font-size:.62rem;
+  font-weight:700;border-radius:10px;padding:1px 7px;white-space:nowrap;pointer-events:none}
+.pick-card.pop{animation:pickPop .32s ease}
+@keyframes pickPop{0%{filter:brightness(1)}40%{filter:brightness(1.9)}100%{filter:brightness(1)}}
+.pick-arrow{position:absolute;top:110px;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:rgba(10,4,26,.8);
+  color:var(--gold2);font-size:1.1rem;cursor:pointer;z-index:5}
+.pick-arrow.l{left:8px}.pick-arrow.r{right:8px}
+.pick-hint{font-size:.74rem;color:rgba(232,223,200,.5);margin-top:4px;text-align:center}
+.pick-done[disabled]{opacity:.35;cursor:default;box-shadow:none}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{translate:0}25%{translate:-6px}75%{translate:6px}}
+
+/* ── TarotReaders ── */
+#section-readers{align-items:flex-start}
+.readers-wrap{width:100%;max-width:1080px;padding:22px 16px 60px}
+.readers-head{text-align:center;margin-bottom:22px}
+.rh-kicker{font-size:.82rem;color:var(--accent);letter-spacing:.12em}
+.rh-title{font-family:'Cinzel',serif;color:var(--gold2);font-size:2.3rem;font-weight:600;letter-spacing:.06em;margin:4px 0 8px;
+  text-shadow:0 0 24px rgba(201,168,76,.35)}
+.rh-sub{font-size:.88rem;line-height:1.8}
+.rh-offer{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-top:14px;padding:10px 18px;border:1px solid rgba(201,168,76,.5);
+  border-radius:12px;background:rgba(201,168,76,.07);font-size:.8rem}
+.rh-offer b{color:var(--gold2)}
+.readers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.reader{background:rgba(14,6,32,.88);border:1px solid rgba(201,168,76,.4);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 0 28px rgba(155,127,212,.12);transition:transform .25s,box-shadow .25s}
+.reader:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(201,168,76,.25)}
+.r-photo{position:relative;aspect-ratio:3/4;background:radial-gradient(ellipse at 50% 30%,#3a1a66,#120626)}
+.r-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.r-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Nanum Myeongjo',serif;font-size:3.2rem;color:rgba(232,208,138,.55)}
+.r-photo::after{content:'';position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(transparent,rgba(14,6,32,.95))}
+.r-num{position:absolute;top:10px;left:10px;z-index:2;font-family:'Cinzel',serif;font-size:.66rem;color:var(--gold2);background:rgba(10,4,26,.7);
+  border:1px solid rgba(201,168,76,.5);border-radius:10px;padding:1px 8px;letter-spacing:.1em}
+.r-namebox{position:absolute;left:14px;right:14px;bottom:10px;z-index:2}
+.r-name{font-family:'Nanum Myeongjo',serif;font-size:1.3rem;font-weight:700;color:var(--gold2)}
+.r-name span{font-size:.8rem;color:rgba(232,223,200,.65);margin-left:6px;font-weight:400}
+.r-line{font-size:.74rem;color:rgba(232,223,200,.85);margin-top:2px}
+.r-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.r-tags{display:flex;flex-wrap:wrap;gap:5px}
+.r-tags span{font-size:.7rem;color:var(--gold2);border:1px solid rgba(201,168,76,.45);border-radius:12px;padding:1px 8px;background:rgba(201,168,76,.07)}
+.r-intro{font-size:.8rem;line-height:1.75;color:rgba(232,223,200,.85);flex:1}
+.r-style{font-size:.7rem;color:var(--accent)}
+.r-btn{width:100%;justify-content:center;font-size:.88rem;padding:11px 10px;border:0;cursor:pointer}
+
+/* ── 모달 (카톡 상담·가입·로그인) ── */
+.bt-modal{position:fixed;inset:0;z-index:200;background:rgba(4,2,12,.78);display:flex;align-items:center;justify-content:center;padding:16px;
+  backdrop-filter:blur(4px)}
+.bt-box{position:relative;width:100%;max-width:430px;max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow-y:auto;background:#140a2a;border:1px solid var(--gold);
+  border-radius:16px;padding:26px 22px 20px;box-shadow:0 0 60px rgba(155,127,212,.3)}
+.bt-x{position:absolute;top:8px;right:10px;background:none;border:0;color:rgba(232,223,200,.6);font-size:1.5rem;cursor:pointer;padding:4px 8px}
+.bt-h{font-family:'Nanum Myeongjo',serif;color:var(--gold2);font-size:1.12rem;text-align:center;margin-bottom:4px}
+.bt-s{font-size:.8rem;color:var(--accent);text-align:center;margin-bottom:14px;line-height:1.7}
+.bt-reader{display:flex;align-items:center;gap:10px;justify-content:center;margin-bottom:12px;font-size:.84rem}
+.bt-reader .av{position:relative;overflow:hidden;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);background:#2d1054;
+  display:flex;align-items:center;justify-content:center;color:var(--gold2);font-family:'Nanum Myeongjo',serif;flex:0 0 auto}
+.bt-reader .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top}
+.bt-free{text-align:center;border:1px solid var(--gold2);border-radius:12px;padding:12px;background:rgba(201,168,76,.1);margin-bottom:10px}
+.bt-free .big{font-size:1.25rem;color:var(--gold2);font-weight:700}
+.bt-free .sm{font-size:.76rem;color:rgba(232,223,200,.7);margin-top:2px}
+.bt-price{font-size:.78rem;line-height:1.8;border:1px dashed rgba(155,127,212,.5);border-radius:10px;padding:10px 12px;margin-bottom:14px}
+.bt-price b{color:var(--gold2)}
+.bt-code{text-align:center;font-size:.78rem;margin-bottom:12px;line-height:1.7}
+.bt-code .code{font-family:'Cinzel',monospace;font-size:1.15rem;color:var(--gold2);letter-spacing:.1em}
+.bt-wallet{display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(201,168,76,.4);border-radius:10px;padding:10px 14px;margin-bottom:12px;font-size:.82rem}
+.bt-wallet b{color:var(--gold2);font-size:1.1rem}
+.bt-actions{display:flex;flex-direction:column;gap:9px;align-items:stretch}
+.bt-actions .kakao-btn{justify-content:center;border:0;cursor:pointer;width:100%}
+.bt-sec{background:transparent;border:1px solid var(--gold);color:var(--gold2);border-radius:10px;padding:12px;font-family:'Hahmlet',serif;font-size:.88rem;cursor:pointer}
+.bt-sec.solid{background:rgba(201,168,76,.18)}
+.bt-sec[disabled]{opacity:.5;cursor:default}
+.bt-link{background:none;border:0;color:rgba(232,223,200,.55);font-size:.76rem;text-decoration:underline;cursor:pointer;font-family:'Hahmlet',serif;margin-top:2px}
+.bt-note{font-size:.7rem;color:rgba(232,223,200,.45);text-align:center;margin-top:10px;line-height:1.6}
+.bt-err{font-size:.76rem;color:#f0a8a8;text-align:center;min-height:1em;margin:6px 0}
+.bt-ok{font-size:.84rem;color:#9fe3b0;text-align:center;margin:8px 0;line-height:1.7}
+.bt-tabs{display:flex;margin-bottom:14px;border-bottom:1px solid rgba(201,168,76,.3)}
+.bt-tabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;color:rgba(232,223,200,.55);padding:8px;font-family:'Hahmlet',serif;font-size:.88rem;cursor:pointer}
+.bt-tabs button.on{color:var(--gold2);border-bottom-color:var(--gold2)}
+.bt-social{display:flex;flex-direction:column;gap:8px;margin-bottom:6px}
+.bt-social a{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px;font-weight:700;font-size:.88rem;text-decoration:none;font-family:'Hahmlet',sans-serif}
+.bt-social .k{background:#FEE500;color:#191919}
+.bt-social .n{background:#03C75A;color:#fff}
+.bt-or{display:flex;align-items:center;gap:8px;font-size:.72rem;color:rgba(232,223,200,.45);margin:8px 0 10px}
+.bt-or::before,.bt-or::after{content:'';flex:1;height:1px;background:rgba(201,168,76,.25)}
+.bt-f{margin-bottom:9px}
+.bt-f label{display:block;font-size:.72rem;color:var(--gold);margin-bottom:4px;letter-spacing:.05em}
+.bt-f input{width:100%;background:rgba(255,255,255,.05);border:1px solid rgba(201,168,76,.4);border-radius:8px;padding:10px 12px;color:var(--text);
+  font-family:'Hahmlet',serif;font-size:16px;outline:none}
+.bt-f input:focus{border-color:var(--gold2)}
+.bt-addr{display:flex;gap:6px}
+.bt-addr input{flex:1;min-width:0}
+.bt-addr button{flex:0 0 auto;background:rgba(201,168,76,.15);border:1px solid var(--gold);color:var(--gold2);border-radius:8px;padding:0 10px;font-size:.78rem;cursor:pointer;font-family:'Hahmlet',serif}
+#bt-postcode{display:none;height:380px;border:1px solid var(--gold);border-radius:8px;overflow:hidden;margin-bottom:9px}
+.bt-check{display:flex;gap:8px;align-items:flex-start;font-size:.76rem;line-height:1.6;margin:6px 0;cursor:pointer}
+.bt-check input{margin-top:3px;accent-color:#c9a84c}
+.bt-detail{display:none;font-size:.7rem;line-height:1.7;color:rgba(232,223,200,.6);background:rgba(0,0,0,.3);border-radius:6px;padding:8px 10px;margin:4px 0 6px}
+.bt-detail.open{display:block}
+.bt-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:300;background:rgba(20,10,42,.95);border:1px solid var(--gold);
+  color:var(--gold2);border-radius:20px;padding:10px 18px;font-size:.84rem;opacity:0;transition:opacity .3s;pointer-events:none;max-width:92vw;text-align:center}
+.bt-toast.show{opacity:1}
+
+@media(max-width:620px){
+  .topbar{padding:0 10px;gap:6px}
+  .tb-menu{margin-left:2px}
+  .tb-menu button{padding:6px 7px;font-size:.74rem}
+  .tb-logo{font-size:.84rem}
+  .tb-account{padding:6px 9px;font-size:.72rem}
+  .readers-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .readers-wrap{padding:16px 10px 50px}
+  .rh-title{font-size:1.8rem}
+  .r-name{font-size:1.08rem}
+  .r-namebox{left:10px;right:10px}
+  .r-intro{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:.74rem}
+  .r-body{padding:10px}
+  .r-btn{font-size:.78rem;padding:10px 6px}
+  .pick-arrow{display:none}
+}
+@media(max-width:400px){.tb-logo .t{display:none}}
+
 @media(max-width:520px){
-  .section{align-items:flex-start;padding:20px 0 40px}
+  .section{align-items:flex-start;padding:92px 0 40px}
   .dialog{padding:28px 24px}
   .card-wrap{width:95px;height:166px}
   .reading-header{grid-template-columns:1fr;text-align:center}
@@ -488,6 +646,20 @@ body{
 
 <canvas id="stars-canvas"></canvas>
 <div id="fade"></div>
+
+<!-- ══ TOP BAR (메뉴·방문 수·로그인) ══ -->
+<header class="topbar">
+  <button class="tb-logo" onclick="navTo('tarot')">✦ <span class="t">별빛타로</span></button>
+  <nav class="tb-menu">
+    <button id="nav-tarot" class="on" onclick="navTo('tarot')">AI 타로</button>
+    <button id="nav-readers" class="readers-tab" onclick="navTo('readers')">TarotReaders</button>
+  </nav>
+  <button class="tb-account" id="tb-account" onclick="BT.openAccount()">로그인 · 가입</button>
+</header>
+<div class="visit-bar" aria-live="polite" style="visibility:hidden">
+  <span><span class="live"></span>TODAY <b id="v-today">-</b>명 방문</span>
+  <span>누적 <b id="v-total">-</b>명</span>
+</div>
 
 <!-- ══ INTRO ══ -->
 <div class="section active" id="section-intro">
@@ -566,6 +738,22 @@ body{
   </div>
 </div>
 
+<!-- ══ PICK (좌우로 넘기며 직접 세 장 고르기) ══ -->
+<div class="section" id="section-pick">
+  <div class="pick-wrap">
+    <div class="pick-title">마음이 끌리는 카드 세 장을 골라주세요</div>
+    <div class="pick-sub">좌우로 밀어 카드를 넘기고, 끌리는 카드를 눌러 뽑으세요 · <b id="pick-count">0</b> / 3</div>
+    <div class="pick-slots" id="pick-slots"></div>
+    <div class="pick-stage">
+      <button class="pick-arrow l" type="button" onclick="pickScroll(-1)" aria-label="왼쪽으로">‹</button>
+      <div class="pick-track" id="pick-track"><div class="pick-rail" id="pick-rail"></div></div>
+      <button class="pick-arrow r" type="button" onclick="pickScroll(1)" aria-label="오른쪽으로">›</button>
+    </div>
+    <div class="pick-hint" id="pick-hint">← 좌우로 밀어보세요 →</div>
+    <button class="btn pick-done" id="pick-done" disabled onclick="confirmPick()">선택 완료</button>
+  </div>
+</div>
+
 <!-- ══ CARDS APPEAR ══ -->
 <div class="section" id="section-cards">
   <div id="card-table">
@@ -610,72 +798,28 @@ body{
       <div class="themes-cta-text">
         남은 두 주제는 화면으로 읽기보다, <span class="highlight">별빛타로 리더와 직접 이야기</span>하며 풀어가는 게 좋아요.
       </div>
-      <button class="btn" style="margin-top:16px" onclick="goRegister()">리딩 코드 받고 이어보기</button>
+      <button class="kakao-btn" style="margin-top:16px;border:0;cursor:pointer" onclick="consultFromReading()">
+        <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 4.91 2 8.5c0 2.3 1.4 4.32 3.5 5.5L4.5 18l4.2-2.8c.42.06.86.1 1.3.1 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#191919"/></svg>
+        카톡으로 리더와 이어보기
+      </button>
+      <div class="code-note" style="margin-top:8px">첫 상담 1회 무료 · 전화번호 입력 없이 바로 연결돼요</div>
+      <a class="seminar-link" href="#" onclick="navTo('readers');return false">TarotReaders에서 리더 직접 고르기 →</a>
       <a class="seminar-link" href="seminar.html" onclick="this.href = 'seminar.html' + (SRC ? '?src=' + encodeURIComponent(SRC) : '')">카페 세미나에서 리더와 직접 만나기 →</a>
       <div class="skip-link" onclick="skipRegister()">오늘은 여기까지만 볼게요</div>
     </div>
   </div>
 </div>
 
-<!-- ══ REGISTER (연락처 → 리딩 코드 → 카톡 1:1 채팅) ══ -->
-<div class="section" id="section-register">
-  <div class="register-box">
-    <div class="register-title">✦ 리딩 이어보기 ✦</div>
-    <div class="register-sub" id="register-sub"></div>
-
-    <form id="info-form" onsubmit="submitForm(event)">
-      <div class="form-group">
-        <label>전화번호 <span class="req">*</span></label>
-        <input type="tel" id="f-phone" placeholder="010-0000-0000" inputmode="numeric" autocomplete="tel">
-      </div>
-      <div class="form-group">
-        <label>사는 곳</label>
-        <select id="f-region">
-          <option value="">-- 선택해주세요 (선택) --</option>
-          <option>송파구</option><option>강동구</option>
-          <option>서울 다른 구</option><option>경기·인천</option><option>그 밖의 지역</option>
-        </select>
-      </div>
-      <div class="privacy-wrap">
-        <label class="privacy-label">
-          <input type="checkbox" id="c-marketing">
-          <span class="privacy-check-box"></span>
-          <span class="privacy-text">
-            <strong>[선택]</strong> 모임·세미나 소식을 카카오톡·문자로 받겠습니다.
-            <button type="button" class="privacy-detail-btn" onclick="togglePrivacy('privacy-detail-mkt')">내용 보기 ▾</button>
-          </span>
-        </label>
-        <div class="privacy-detail" id="privacy-detail-mkt">
-          <strong>이용 항목:</strong> 이름, 전화번호, 거주 지역<br>
-          <strong>이용 목적:</strong> 별빛타로 모임·세미나·이벤트 안내<br>
-          <strong>보유 기간:</strong> 동의일로부터 3년 또는 수신 거부 시까지<br>
-          동의하지 않으셔도 리딩 이어보기는 그대로 이용하실 수 있어요.
-        </div>
-      </div>
-      <div class="input-error" id="form-error"></div>
-      <button type="submit" class="submit-btn">리딩 코드 받기</button>
-    </form>
-
-    <div class="success-msg" id="success-msg">
-      <div class="code-label">나의 리딩 코드</div>
-      <div class="code-box" id="code-box"></div>
-      <div class="code-guide">
-        아래 버튼을 누르면 코드가 복사되고 별빛타로 리더의 카카오톡이 열려요.<br>
-        채팅창에 <strong>코드를 붙여넣어 보내주시면</strong><br>리더가 오늘 리딩을 보고 남은 두 주제를 이어서 풀어드려요.
-      </div>
-      <a class="kakao-btn" id="kakao-chat-btn" href="https://open.kakao.com/o/ssxl6MTi" target="_blank" rel="noopener" onclick="copyCode()">
-        <svg width="22" height="22" viewBox="0 0 20 20" fill="none">
-          <path d="M10 2C5.58 2 2 4.91 2 8.5c0 2.3 1.4 4.32 3.5 5.5L4.5 18l4.2-2.8c.42.06.86.1 1.3.1 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#191919"/>
-        </svg>
-        코드 복사하고 카톡으로 보내기
-      </a>
-      <div class="copy-toast" id="copy-toast">코드가 복사됐어요</div>
-      <div class="code-note">코드를 캡처해 두셔도 좋아요.</div>
-      <a class="seminar-link" href="seminar.html" onclick="this.href = 'seminar.html' + (SRC ? '?src=' + encodeURIComponent(SRC) : '')">세미나 일정도 보러 가기 →</a>
-      <div class="skip-link" style="margin-top:18px" onclick="finishToFarewell()">처음 화면으로</div>
+<!-- ══ TarotReaders (상담사 10명 — 데이터는 readers/readers.js, 그리기는 members.js) ══ -->
+<div class="section" id="section-readers">
+  <div class="readers-wrap">
+    <div class="readers-head">
+      <div class="rh-kicker">별빛타로와 함께하는</div>
+      <h1 class="rh-title">TarotReaders</h1>
+      <div class="rh-sub">마음이 끌리는 리더를 골라 카카오톡으로 바로 상담하세요.<br>전화번호를 적지 않아도 바로 연결돼요.</div>
+      <div class="rh-offer"><span>🎁 <b>첫 상담 1회 무료</b></span><span>가입하면 <b>10,000 크레딧</b></span><span>상담 1회 <b>2,000 크레딧</b></span></div>
     </div>
-
-    <div class="skip-link" id="register-skip" onclick="skipRegister()">괜찮습니다, 다음에 할게요</div>
+    <div class="readers-grid" id="readers-grid"></div>
   </div>
 </div>
 
@@ -724,6 +868,7 @@ window.fbReady = FIREBASE_CONFIG ? (async () => {
       }
     } catch (e) {}
     return {
+      app: db.app, db,
       async createReading(data) {
         const ref = await addDoc(collection(db, 'readings'), {
           ...data,
@@ -1094,9 +1239,39 @@ function typewrite(el, text, speed=28, cb) {
 /* ═══════════════════════════════════════
    SECTIONS
 ═══════════════════════════════════════ */
+let lastTarotSection = 'section-intro'; // 메뉴로 TarotReaders 에 갔다 와도 보던 타로 화면으로 돌아온다
 function showSection(id) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  el.scrollTop = 0;
+  if (id !== 'section-readers') lastTarotSection = id;
+  document.getElementById('nav-tarot').classList.toggle('on', id !== 'section-readers');
+  document.getElementById('nav-readers').classList.toggle('on', id === 'section-readers');
+}
+
+/* ── 위쪽 메뉴: AI 타로 / TarotReaders ── */
+function navTo(where) {
+  const target = where === 'readers' ? 'section-readers' : lastTarotSection;
+  if (document.getElementById(target).classList.contains('active')) return;
+  try { history.replaceState(null, '', where === 'readers' ? '#readers' : location.pathname); } catch(e) {}
+  fadeTransition(() => showSection(target));
+}
+
+/* ── 햅틱: 안드로이드는 진동 API, 아이폰(iOS 18+ Safari)은 스위치 체크박스로 기기 햅틱을 낸다 ── */
+let iosHapticEl = null;
+function haptic(pattern) {
+  try {
+    if (navigator.vibrate) { navigator.vibrate(pattern); return; }
+    if (!iosHapticEl) {
+      iosHapticEl = document.createElement('label');
+      iosHapticEl.setAttribute('aria-hidden', 'true');
+      iosHapticEl.style.cssText = 'position:fixed;left:-200px;top:0;opacity:0;pointer-events:none';
+      iosHapticEl.innerHTML = '<input type="checkbox" switch tabindex="-1">';
+      document.body.appendChild(iosHapticEl);
+    }
+    iosHapticEl.click();
+  } catch(e) {}
 }
 
 function fadeTransition(cb) {
@@ -1233,19 +1408,13 @@ function runShuffle() {
   }
 
   const label = document.getElementById('shuffle-label');
-  const msgs = ['카드를 섞고 있습니다...','카드의 흐름을 읽는 중...','당신의 카드를 선택합니다...'];
+  const msgs = ['카드를 섞고 있습니다...','카드의 흐름을 읽는 중...','카드를 펼치고 있습니다...'];
 
   let shuffleCount = 0;
   function doShuffle() {
     if (shuffleCount >= 3) {
-      label.textContent = '카드가 준비되었습니다';
-      setTimeout(() => {
-        fadeTransition(() => {
-          drawCards();
-          showSection('section-cards');
-          revealCardsSequentially();
-        });
-      }, 800);
+      label.textContent = '이제 직접 고를 차례예요';
+      setTimeout(() => fadeTransition(showPick), 800);
       return;
     }
     label.textContent = msgs[shuffleCount % msgs.length];
@@ -1263,11 +1432,170 @@ function runShuffle() {
 /* ═══════════════════════════════════════
    DRAW CARDS
 ═══════════════════════════════════════ */
-function drawCards() {
-  const shuffled = [...ALL_CARDS].sort(() => Math.random() - .5);
-  drawnCards = shuffled.slice(0, 3).map((card, i) => ({
-    card,
-    reversed: Math.random() > .5,
+/* ═══════════════════════════════════════
+   PICK — 좌우로 넘기며 직접 세 장 고르기
+   카드가 가운데를 지날 때마다 미세한 진동(틱), 누르면 진동과 함께 위로 솟는다
+═══════════════════════════════════════ */
+let pickDeck = [];   // 섞인 78장
+let picks = [];      // [{i, card, reversed}] 고른 순서 = 과거·현재·미래
+let pickCenters = [];
+let pickFocus = -1, pickLastTick = 0, pickRaf = 0;
+let pickDrag = null;
+const PICK_STEP = 40;  // 카드 폭 82 - 겹침 42
+
+function shuffleDeck() {
+  const a = [...ALL_CARDS];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function showPick() {
+  pickDeck = shuffleDeck();
+  picks = [];
+  pickFocus = -1;
+  const rail = document.getElementById('pick-rail');
+  rail.innerHTML = '<div class="pick-pad"></div>' +
+    pickDeck.map((_, i) => `<div class="pick-card" data-i="${i}"><div class="card-back-design">✦</div></div>`).join('') +
+    '<div class="pick-pad"></div>';
+  renderPickSlots();
+  showSection('section-pick');
+  const track = document.getElementById('pick-track');
+  requestAnimationFrame(() => {
+    measurePick();
+    track.scrollLeft = (track.scrollWidth - track.clientWidth) / 2;
+    layoutPick(true);
+  });
+}
+
+function measurePick() {
+  pickCenters = [...document.querySelectorAll('#pick-rail .pick-card')].map(el => el.offsetLeft + el.offsetWidth / 2);
+}
+
+function layoutPick(silent) {
+  const track = document.getElementById('pick-track');
+  if (!pickCenters.length) return;
+  const center = track.scrollLeft + track.clientWidth / 2;
+  const cards = document.querySelectorAll('#pick-rail .pick-card');
+  let nearest = 0, best = Infinity;
+  cards.forEach((el, i) => {
+    const d = (pickCenters[i] - center) / PICK_STEP;
+    const ad = Math.abs(d);
+    if (ad < best) { best = ad; nearest = i; }
+    const y = Math.min(ad * ad * 0.9, 70);            // 가운데에서 멀수록 아래로 → 부채꼴
+    const rot = Math.max(-40, Math.min(40, d * 3.2));
+    const lift = el.classList.contains('sel') ? -46 : 0;  // 고른 카드는 위로 삐죽
+    el.style.transform = `translateY(${y + lift}px) rotate(${rot}deg)`;
+    el.style.zIndex = String(1000 - Math.round(ad * 10));
+  });
+  if (nearest !== pickFocus) {
+    if (pickFocus >= 0 && cards[pickFocus]) cards[pickFocus].classList.remove('focus');
+    cards[nearest].classList.add('focus');
+    pickFocus = nearest;
+    // 카드 한 장 지날 때마다 '틱' — 너무 잦으면 뭉개지므로 간격을 둔다
+    const now = performance.now();
+    if (!silent && now - pickLastTick > 28) { pickLastTick = now; haptic(8); }
+  }
+}
+
+function renderPickSlots() {
+  document.getElementById('pick-slots').innerHTML = POSITIONS.map((p, i) => `
+    <div><div class="pick-slot ${picks[i] ? 'filled' : ''}">${picks[i] ? '✦' : i + 1}</div>
+    <div class="pick-slot-lbl">${p.label}</div></div>`).join('');
+  document.getElementById('pick-count').textContent = picks.length;
+  const done = document.getElementById('pick-done');
+  done.disabled = picks.length < 3;
+  document.getElementById('pick-hint').textContent = picks.length < 3
+    ? `← 좌우로 밀어보세요 · ${3 - picks.length}장 더 →` : '세 장을 모두 골랐어요. 선택 완료를 눌러주세요';
+}
+
+function togglePick(el) {
+  const i = +el.dataset.i;
+  const at = picks.findIndex(p => p.i === i);
+  if (at >= 0) {
+    // 다시 누르면 내려놓기
+    picks.splice(at, 1);
+    el.classList.remove('sel');
+    haptic(15);
+  } else if (picks.length >= 3) {
+    haptic([12, 40, 12]);
+    const done = document.getElementById('pick-done');
+    done.classList.remove('shake'); void done.offsetWidth; done.classList.add('shake');
+    return;
+  } else {
+    picks.push({i, card: pickDeck[i], reversed: Math.random() > .5});
+    el.classList.add('sel');
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    haptic(picks.length === 3 ? [40, 60, 70] : 45);  // 팍!
+  }
+  // 고른 순서 번호표 (과거·현재·미래)
+  document.querySelectorAll('#pick-rail .pick-card').forEach(c => {
+    const k = picks.findIndex(p => p.i === +c.dataset.i);
+    const tag = c.querySelector('.pick-no');
+    if (k < 0) { if (tag) tag.remove(); return; }
+    if (tag) tag.textContent = POSITIONS[k].label;
+    else c.insertAdjacentHTML('beforeend', `<span class="pick-no">${POSITIONS[k].label}</span>`);
+  });
+  renderPickSlots();
+  layoutPick(true);
+}
+
+function pickScroll(dir) {
+  document.getElementById('pick-track').scrollBy({left: dir * PICK_STEP * 5, behavior: 'smooth'});
+}
+
+function confirmPick() {
+  if (picks.length < 3) return;
+  haptic([20, 50, 40]);
+  fadeTransition(() => {
+    drawCards(picks);
+    showSection('section-cards');
+    revealCardsSequentially();
+  });
+}
+
+(function initPickTrack() {
+  const track = document.getElementById('pick-track');
+  track.addEventListener('scroll', () => {
+    if (pickRaf) return;
+    pickRaf = requestAnimationFrame(() => { pickRaf = 0; layoutPick(); });
+  }, {passive: true});
+  // 마우스: 끌어서 넘기기 + 휠
+  track.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'mouse') return;
+    pickDrag = {x: e.clientX, s: track.scrollLeft, moved: false};
+  });
+  window.addEventListener('pointermove', e => {
+    if (!pickDrag) return;
+    const dx = e.clientX - pickDrag.x;
+    if (Math.abs(dx) > 4) pickDrag.moved = true;
+    track.scrollLeft = pickDrag.s - dx;
+  });
+  window.addEventListener('pointerup', () => { if (pickDrag) setTimeout(() => { pickDrag = null; }, 0); });
+  track.addEventListener('wheel', e => {
+    if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { track.scrollLeft += e.deltaY; e.preventDefault(); }
+  }, {passive: false});
+  track.addEventListener('click', e => {
+    const el = e.target.closest('.pick-card');
+    if (!el || (pickDrag && pickDrag.moved)) return;
+    togglePick(el);
+  });
+  window.addEventListener('resize', () => {
+    if (!document.getElementById('section-pick').classList.contains('active')) return;
+    measurePick(); layoutPick(true);
+  });
+})();
+
+/* ═══════════════════════════════════════
+   DRAW CARDS (고른 세 장 확정)
+═══════════════════════════════════════ */
+// 사용자가 고른 순서대로 과거·현재·미래
+function drawCards(chosen) {
+  drawnCards = chosen.map((p, i) => ({
+    card: p.card,
+    reversed: p.reversed,
     position: i,
     revealed: false,
   }));
@@ -1572,98 +1900,40 @@ function nextCard() {
 }
 
 /* ═══════════════════════════════════════
-   REGISTER → 리딩 코드 → 카톡 1:1 채팅
+   카톡으로 리더와 이어보기 — 전화번호는 묻지 않는다
+   상담 안내 창(무료 1회·가입 크레딧)은 members.js 의 BT.openConsult 가 띄운다
+   콜러 배정·카톡 연결 기록은 서버(api/consult.js)가 한다. 번호는 연결된 콜러가 카톡에서 받는다
 ═══════════════════════════════════════ */
-function goRegister() {
-  fadeTransition(() => {
-    showSection('section-register');
-    document.getElementById('register-sub').innerHTML =
-      `전화번호를 남겨주시면 <strong style="color:var(--gold2)">리딩 코드</strong>를 드려요.<br>카카오톡으로 코드를 보내주시면, 리더가 ${escapeHtml(userName)}님의 오늘 리딩을 보고<br>남은 두 주제를 이어서 이야기해 드릴게요. 🌙`;
-  });
-}
-
-// ★ 기존 구글시트 저장은 백업으로 유지 (Firebase 전환 기간 동안)
+// ★ 기존 구글시트 저장은 백업으로 유지 (전화번호 없이 리딩 요약만)
 const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzqLOviOG2LZWfFrGtyv_W_Zl6T-SwkL-DKZzSNDAsZuxoAiooaIiIGWPA7efshANHh/exec';
+let sheetBackedUp = false;
 
 function togglePrivacy(id) {
   document.getElementById(id).classList.toggle('open');
 }
 
-function normalizePhone(v) {
-  return v.replace(/\D/g, '');
-}
-
-async function submitForm(e) {
-  e.preventDefault();
-  const errEl = document.getElementById('form-error');
-  const phone = normalizePhone(document.getElementById('f-phone').value);
-  if (!/^01\d{8,9}$/.test(phone)) { errEl.textContent = '전화번호를 확인해주세요. (예: 010-1234-5678)'; return; }
-  errEl.textContent = '';
-
-  const btn = document.querySelector('.submit-btn');
-  btn.disabled = true;
-  btn.textContent = '코드를 만드는 중...';
-
-  const region = document.getElementById('f-region').value;
-  const marketingConsent = document.getElementById('c-marketing').checked;
-
-  // 1) Firestore: 리딩 문서에 연락처를 붙인다
-  try {
-    await readingSavePromise;
-    const fb = window.fbReady ? await window.fbReady : null;
-    if (fb && readingDocId) await fb.addContact(readingDocId, {phone, region, marketingConsent});
-  } catch(err) {
-    console.warn('연락처 저장 실패:', err.message);
+function consultFromReading() {
+  if (!sheetBackedUp) {
+    sheetBackedUp = true;
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST', mode: 'no-cors', keepalive: true,
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        code: readingCode, name: userName, phone: '', birth: userBirth, region: '', question: userQuestion,
+        tarotResult: drawnCards.map((dc, i) => `${POSITIONS[i].label}: ${dc.card.name}(${dc.reversed ? '역' : '정'})`).join(' | '),
+        gptPast: (gptReadings && gptReadings.past) || '', gptPresent: (gptReadings && gptReadings.present) || '',
+        gptFuture: (gptReadings && gptReadings.future) || '',
+        themes: (themes || []).map(t => t.title).join(' / '),
+        src: SRC, marketing: 'N', readingDate: new Date().toLocaleString('ko-KR', {timeZone: 'Asia/Seoul'}),
+      }),
+    }).catch(err => console.warn('시트 백업 실패:', err.message));
   }
-
-  // 2) 구글시트 백업 (no-cors: 응답 읽기 불가, 데이터는 전달됨)
-  const data = {
-    code:        readingCode,
-    name:        userName,
-    phone,
-    birth:       userBirth,
-    region,
-    question:    userQuestion,
-    tarotResult: drawnCards.map((dc, i) =>
-      `${POSITIONS[i].label}: ${dc.card.name}(${dc.reversed ? '역' : '정'})`
-    ).join(' | '),
-    gptPast:    (gptReadings && gptReadings.past)    || '',
-    gptPresent: (gptReadings && gptReadings.present) || '',
-    gptFuture:  (gptReadings && gptReadings.future)  || '',
-    themes:     (themes || []).map(t => t.title).join(' / '),
-    src:        SRC,
-    marketing:  marketingConsent ? 'Y' : 'N',
-    readingDate: new Date().toLocaleString('ko-KR', {timeZone:'Asia/Seoul'}),
+  const opts = {
+    readingCode,
+    readingId: () => Promise.resolve(readingSavePromise).then(() => readingDocId),
   };
-  // 응답을 기다리지 않는다 — Apps Script는 수 초 걸려서 코드 표시가 늦어진다
-  fetch(APPS_SCRIPT_URL, {
-    method: 'POST',
-    mode: 'no-cors',
-    keepalive: true,
-    headers: {'Content-Type': 'application/json'},
-    body: JSON.stringify(data),
-  }).catch(err => console.warn('시트 백업 실패:', err.message));
-
-  showSuccess();
-}
-
-function showSuccess() {
-  document.getElementById('info-form').style.display = 'none';
-  document.getElementById('register-skip').style.display = 'none';
-  document.getElementById('register-sub').innerHTML = `${escapeHtml(userName)}님, 고마워요. 아래 코드를 카카오톡으로 보내주세요.`;
-  document.getElementById('code-box').textContent = readingCode;
-  document.getElementById('kakao-chat-btn').href = readingDocId
-    ? '/api/kakao?id=' + encodeURIComponent(readingDocId) : KAKAO_DEFAULT_URL;
-  document.getElementById('success-msg').style.display = 'block';
-}
-
-// 카톡 연결 기록(kakaoAt)과 콜러 배정은 버튼 주소(/api/kakao)가 서버에서 한다
-function copyCode() {
-  const toast = document.getElementById('copy-toast');
-  const done = () => { toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 2500); };
-  try {
-    navigator.clipboard.writeText(readingCode).then(done, () => {});
-  } catch(e) {}
+  if (window.BT) window.BT.openConsult(opts);
+  else location.href = KAKAO_DEFAULT_URL; // 회원 스크립트가 못 떴을 때도 카톡으로는 보낸다
 }
 
 /* ═══════════════════════════════════════
@@ -1704,18 +1974,14 @@ function restart() {
     readingSavePromise = null;
     themes = null;
     openThemeText = '';
-    ['user-name-input','user-birth-input','user-question-input','f-phone','f-region'].forEach(id => {
+    ['user-name-input','user-birth-input','user-question-input'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });
-    ['c-required','c-marketing','c-birth'].forEach(id => { document.getElementById(id).checked = false; });
+    ['c-required','c-birth'].forEach(id => { document.getElementById(id).checked = false; });
     document.getElementById('birth-group').style.display = 'none';
-    document.getElementById('info-form').style.display = '';
-    document.getElementById('success-msg').style.display = 'none';
-    document.getElementById('register-skip').style.display = '';
-    const submitBtn = document.querySelector('.submit-btn');
-    submitBtn.disabled = false;
-    submitBtn.textContent = '리딩 코드 받기';
+    sheetBackedUp = false;
+    picks = [];
     document.getElementById('btn-farewell').style.display = 'none';
     document.getElementById('intro-text').innerHTML = '';
     document.getElementById('btn-start').style.display = 'none';
@@ -1744,5 +2010,8 @@ function restart() {
   });
 }
 </script>
+<div id="bt-modal-root"></div>
+<div class="bt-toast" id="bt-toast"></div>
+<script type="module" src="members.js"></script>
 </body>
 </html>

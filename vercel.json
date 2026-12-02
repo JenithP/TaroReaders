@@ -24,6 +24,10 @@
     {
       "source": "/guestbook",
       "destination": "/guestbook.html"
+    },
+    {
+      "source": "/api/auth/:p(kakao|naver)",
+      "destination": "/api/auth?p=:p"
     }
   ],
   "crons": [
@@ -33,6 +37,11 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/readers",
+      "destination": "/?view=readers",
+      "permanent": false
+    },
     {
       "source": "/presentation",
       "destination": "/presentation/index.html",

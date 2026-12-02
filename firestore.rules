@@ -177,16 +177,30 @@ service cloud.firestore {
 
       allow create, delete: if isAdmin();
 
+      // 콜러는 카톡에서 받은 전화번호를 비어 있는 고객에게만 한 번 채울 수 있다 (사이트는 번호를 묻지 않는다)
       allow update: if isAdmin()
         || (hasRole('caller')
             && resource.data.get('callerUid', '') == request.auth.uid
             && changed().hasOnly(['contactStatus', 'callResult', 'callAttempts', 'firstCallAt',
-                                  'confirmedAt', 'memo', 'updatedAt', 'updatedBy']))
+                                  'confirmedAt', 'memo', 'phone', 'phoneAt', 'updatedAt', 'updatedBy'])
+            && (!changed().hasAny(['phone'])
+                || (resource.data.get('phone', '') == ''
+                    && request.resource.data.phone is string
+                    && request.resource.data.phone.matches('^01[0-9]{8,9}$'))))
         || (hasRole('leader')
             && resource.data.get('leaderUid', '') == request.auth.uid
             && changed().hasOnly(['contactStatus', 'memo', 'attendedAt', 'groupSecondAt',
                                   'counselorMatchedAt', 'referralAt',
                                   'center', 'guide', 'teacher', 'server', 'updatedAt', 'updatedBy']));
+    }
+
+    // ── 사이트 회원 (가입·크레딧은 서버 api/member.js, api/consult.js 만 쓴다) ──
+    match /members/{uid} {
+      allow read: if (signedIn() && request.auth.uid == uid) || isAdmin();
+    }
+    // 카톡 상담 기록 (서버만 쓴다)
+    match /consults/{id} {
+      allow read: if isAdmin();
     }
 
     // ── 회계장부 (isAccounting 네 명만). 영수증 사진은 목록을 가볍게 하려고 따로 둔다 (같은 문서 ID) ──
