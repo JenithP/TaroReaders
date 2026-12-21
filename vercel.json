@@ -63,6 +63,11 @@
       "permanent": false
     },
     {
+      "source": "/go/kakao",
+      "destination": "/?view=consult&src=ig_profile_kakao&utm_source=instagram&utm_medium=profile",
+      "permanent": false
+    },
+    {
       "source": "/go/profile",
       "destination": "/?src=ig_profile&utm_source=instagram&utm_medium=profile",
       "permanent": false

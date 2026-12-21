@@ -468,6 +468,8 @@ async function initAuth() {
     await loadMember();
     if (first) {
       first = false;
+      // 로그인 확인 전에 띄운 상담 창은 회원 화면(크레딧)으로 다시 그린다
+      if (u && consultCtx && $('#bt-consult-ok')) renderConsult();
       let back = null;
       try { back = JSON.parse(sessionStorage.getItem('bt_after_login') || 'null'); sessionStorage.removeItem('bt_after_login'); } catch {}
       if (u && login === 'social') {
@@ -506,6 +508,11 @@ renderReaders();
 loadVisits();
 setInterval(loadVisits, 60000);
 initAuth();
+// /go/kakao, ?view=consult 로 들어오면 카톡 상담 신청 창을 바로 띄운다 (인스타 프로필 링크용)
+if (new URLSearchParams(location.search).get('view') === 'consult') {
+  window.showSection('section-readers');
+  openConsult({});
+}
 // /readers, /#readers, ?view=readers 로 들어오면 TarotReaders 부터
 if (location.hash === '#readers' || new URLSearchParams(location.search).get('view') === 'readers') {
   window.showSection('section-readers');
