@@ -486,6 +486,21 @@ body{
 .intro-daily small{display:block;font-size:.76rem;color:rgba(232,223,200,.75);margin-top:2px}
 @media (prefers-reduced-motion:reduce){.daily-back,.daily-result.fresh{transition:none!important;animation:none}}
 
+/* 별 도장 */
+.stamps{margin-top:18px;padding:14px 12px;border:1px solid rgba(232,208,138,.45);border-radius:12px;background:rgba(201,168,76,.08)}
+.st-head{display:flex;justify-content:space-between;align-items:center;font-size:.92rem;color:var(--gold2)}
+.st-row{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0}
+.st-row i{font-style:normal;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px dashed rgba(232,208,138,.5);
+  font-size:.82rem;color:rgba(232,223,200,.55)}
+.st-row i.on{border:1px solid var(--gold2);background:radial-gradient(circle,#8a5fe0,#4a2a8f);color:#ffe27a;font-size:1.15rem;box-shadow:0 0 10px rgba(232,208,138,.45)}
+.st-row i.new{animation:stampIn .6s .5s cubic-bezier(.2,.9,.3,1.4) both}
+@keyframes stampIn{from{opacity:0;transform:scale(2.4) rotate(-25deg)}to{opacity:1;transform:none}}
+.st-note{font-size:.82rem;line-height:1.6}
+.st-note b{color:var(--gold2)}
+.st-gift{width:100%;padding:13px 8px;border:0;border-radius:10px;background:linear-gradient(120deg,#f5c02e,#ffdf7e);color:#2b1d52;font-family:inherit;font-size:.98rem;font-weight:700;cursor:pointer}
+.st-gift:disabled{opacity:.6}
+@media (prefers-reduced-motion:reduce){.st-row i.new{animation:none}}
+
 /* ── PARTICLES ── */
 .orb{
   position:fixed;border-radius:50%;

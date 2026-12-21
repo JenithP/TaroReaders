@@ -4,9 +4,12 @@
 //   GET  /api/member?claim=1      → { token }  카카오·네이버 로그인 직후 쿠키에 담아 둔 Firebase 토큰을 한 번 꺼내 준다
 //   POST /api/member  (Bearer) { name, phone, address, marketingConsent, freeUsed }
 //        → 처음이면 회원을 만들고, 이름·전화번호·주소가 다 채워지면 가입 크레딧 10,000 을 한 번 준다
+//   POST /api/member  (Bearer) { action: 'stamps', days: ['2026-12-21', …] }
+//        → { credits, given, lastDay }  별 도장 7개를 모은 선물 (lib/stamps.js)
 import { db, FieldValue } from '../lib/ig/store.js';
 import { userFromReq, normPhone, readBody, cookie, publicMember } from '../lib/member.js';
 import { SIGNUP_CREDITS } from '../lib/consult.js';
+import { claimStamps } from '../lib/stamps.js';
 
 const providers = () => ({
   kakao: !!process.env.KAKAO_REST_KEY,
@@ -35,6 +38,15 @@ export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end();
 
   const b = readBody(req);
+  if (b.action === 'stamps') {
+    try {
+      const out = await claimStamps(db(), user.uid, b.days);
+      return res.status(out.error ? 409 : 200).json(out);
+    } catch (e) {
+      console.error('도장 선물 실패:', e.message);
+      return res.status(500).json({ error: 'server' });
+    }
+  }
   const name = String(b.name || '').trim().slice(0, 20);
   const phone = normPhone(b.phone);
   const address = String(b.address || '').trim().slice(0, 120);

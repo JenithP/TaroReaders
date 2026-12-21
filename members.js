@@ -403,6 +403,33 @@ function openProfile() {
     </form>`);
 }
 
+/* ═══════ 별 도장 선물 (daily.js 가 부른다) ═══════
+   돌려주는 값: { given, lastDay } 받음 · { lastDay } 이미 쓴 도장 정리 · null 로그인·가입이 먼저이거나 실패 */
+async function claimStamps(days) {
+  consultCtx = null;
+  if (!S.user) { openAuth('signup'); toast('가입하거나 로그인하면 선물을 받을 수 있어요'); return null; }
+  if (!S.member || !S.member.creditGranted) { openProfile(); return null; }
+  try {
+    const resp = await fetch('/api/member', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + await S.user.getIdToken() },
+      body: JSON.stringify({ action: 'stamps', days }),
+    });
+    const out = await resp.json().catch(() => ({}));
+    if (out.error === 'profile') { openProfile(); return null; }
+    if (out.error === 'stamps') { toast('이미 선물로 바꾼 도장이 있어 다시 맞췄어요'); return { lastDay: out.lastDay }; }
+    if (!resp.ok) throw new Error(out.error);
+    S.member.credits = out.credits;
+    paintAccount();
+    toast(`🎁 ${won(out.given)} 크레딧을 받았어요!`);
+    return out;
+  } catch (e) {
+    console.warn('도장 선물 실패:', e.message);
+    toast('선물을 받지 못했어요. 잠시 뒤 다시 눌러주세요.');
+    return null;
+  }
+}
+
 /* ═══════ 위쪽 계정 버튼 ═══════ */
 function paintAccount() {
   const b = $('#tb-account');
@@ -503,7 +530,7 @@ function countUp(el, to) {
 }
 
 /* ═══════ 시작 ═══════ */
-window.BT = { openConsult, openAccount, openAuth, close: closeModal };
+window.BT = { claimStamps, openConsult, openAccount, openAuth, close: closeModal };
 renderReaders();
 loadVisits();
 setInterval(loadVisits, 60000);

@@ -1,5 +1,6 @@
 // 오늘의 행운 카드 (index.html 이 불러온다)
 //   - 하루 한 장, 한국 시간 자정에 새로 열린다. 뽑은 결과는 이 기기(localStorage)에만 남고 서버로 보내지 않는다
+//   - 별 도장: 뽑은 날마다 1개. 하루 빠져도 사라지지 않는다. 7개를 모으면 회원에게 상담 크레딧 2,000 (lib/stamps.js)
 //   - 메이저 카드 22장만 쓴다. 풀이·색·아이템은 아래 목록에서 고치면 된다 (AI 비용 없음)
 //   - 카드 그림·이름은 index.html 의 ALL_CARDS 앞 22장(번호 0~21 순서)을 쓴다
 (() => {
@@ -60,13 +61,41 @@
     return memory;
   }
 
+  /* ── 별 도장: { days: [뽑은 날짜…], last: 선물로 쓴 마지막 날짜 } ── */
+  const SKEY = 'bt_stamps', GOAL = 7;
+  let stampMem = { days: [], last: '' };
+  function stamps() {
+    try {
+      const s = JSON.parse(localStorage.getItem(SKEY));
+      if (s && Array.isArray(s.days)) stampMem = { days: s.days, last: s.last || '' };
+    } catch (e) {}
+    return stampMem;
+  }
+  function saveStamps(days, last) {
+    stampMem = { days: [...new Set(days)].filter(d => d > last).sort(), last };
+    try { localStorage.setItem(SKEY, JSON.stringify(stampMem)); } catch (e) {}
+  }
+  function stampHTML(fresh) {
+    const n = Math.min(stamps().days.length, GOAL);
+    return `<div class="stamps" role="group" aria-label="별 도장 ${GOAL}개 중 ${n}개">
+      <div class="st-head"><b>⭐ 별 도장</b><span>${n} / ${GOAL}</span></div>
+      <div class="st-row" aria-hidden="true">${Array.from({ length: GOAL }, (_, i) =>
+        `<i class="${i < n ? 'on' : ''}${fresh && i === n - 1 ? ' new' : ''}">${i < n ? '★' : i === GOAL - 1 ? '🎁' : i + 1}</i>`).join('')}</div>
+      ${n >= GOAL ? '<button type="button" class="st-gift" data-stamp-gift>🎁 상담 크레딧 2,000 받기</button>'
+        : `<div class="st-note">${GOAL - n}개 더 모으면 <b>카톡 상담 1회분</b>(2,000 크레딧)을 드려요</div>`}
+    </div>`;
+  }
+
   let shownDay = '', busy = false;
   function renderPick() {
     $('daily-body').innerHTML = `
       <div class="daily-sub">마음을 가라앉히고 끌리는 카드 한 장을 골라주세요</div>
-      <div class="daily-fan">${[0, 1, 2, 3, 4].map(i => `<button type="button" class="daily-back" data-daily-pick style="--i:${i - 2}" aria-label="${i + 1}번째 카드 뽑기"><span class="card-back-design">✦</span></button>`).join('')}</div>`;
+      <div class="daily-fan">${[0, 1, 2, 3, 4].map(i => `<button type="button" class="daily-back" data-daily-pick style="--i:${i - 2}" aria-label="${i + 1}번째 카드 뽑기"><span class="card-back-design">✦</span></button>`).join('')}</div>${stampHTML(false)}`;
   }
   function renderResult(d, fresh) {
+    const st = stamps();
+    const stamped = !st.days.includes(d.day) && d.day > st.last;
+    if (stamped) saveStamps([...st.days, d.day], st.last);
     const c = ALL_CARDS[d.card], [msg, act] = LUCK[d.card], [cn, hex] = COLORS[d.color], [em, it] = ITEMS[d.item];
     $('daily-body').innerHTML = `
       <div class="daily-result${fresh ? ' fresh' : ''}" tabindex="-1">
@@ -78,6 +107,7 @@
           <div class="dl"><span class="dl-k">행운의 아이템</span><span class="dl-em">${em}</span><b>${it}</b></div>
         </div>
         <div class="daily-act"><span>오늘의 작은 행동</span>${act}</div>
+        ${stampHTML(stamped)}
         <button type="button" class="kakao-btn themes-kakao" data-daily-consult>💬 리더에게 무료로 물어보기</button>
         <div class="daily-ask">마음 속 고민이 있나요?</div>
         <button type="button" class="daily-more" data-daily-tarot>🔮 카드 세 장 뽑고 고민 해결하기</button>
@@ -99,7 +129,18 @@
     if (!document.hidden && $('section-daily').classList.contains('active')) window.openDaily();
   });
 
-  document.addEventListener('click', e => {
+  document.addEventListener('click', async e => {
+    const g = e.target.closest('[data-stamp-gift]');
+    if (g) {
+      if (!window.BT) return;
+      g.disabled = true;
+      const out = await window.BT.claimStamps(stamps().days);
+      if (out) {
+        saveStamps(stamps().days, out.lastDay || '');
+        g.closest('.stamps').outerHTML = stampHTML(false);
+      } else g.disabled = false;
+      return;
+    }
     const b = e.target.closest('[data-daily-pick]');
     if (b && !busy) {
       busy = true;
