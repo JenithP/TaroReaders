@@ -135,8 +135,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
 
   <div class="facts">
     <div class="fact"><b>20명 안팎</b><span>소규모로 진행</span></div>
-    <div class="fact"><b>1:1 리딩</b><span>리더와 직접</span></div>
-    <div class="fact"><b>처음이어도</b><span>괜찮아요</span></div>
+    <div class="fact"><b>1:1 리딩 체험</b><span>리더와 직접</span></div>
+    <div class="fact"><b>2인 동반 할인</b><span>처음이어도 OK</span></div>
   </div>
 
   <div class="dangn-note hidden" id="dangn-banner">🥕 당근 이웃은 <b>할인가</b>로 안내해 드려요<br>신청할 때 <b>이름 칸에 당근 닉네임</b>을 꼭 적어주세요!</div>
@@ -172,6 +172,10 @@ button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{
       <textarea id="f-question" maxlength="200" placeholder="타로, 요즘 고민, 파티 이야기… 뭐든 좋아"></textarea>
     </div>
 
+    <div class="consent">
+      <label><input type="checkbox" id="c-duo">
+        <span><b>둘이 함께 갈게요</b> (2인 동반 할인)<br><span class="hint">대표 한 분만 신청하세요. 함께 오실 분은 안내 문자를 드릴 때 여쭤볼게요.</span></span></label>
+    </div>
     <div class="consent">
       <label><input type="checkbox" id="c-required">
         <span><b>[필수]</b> 개인정보 수집·이용에 동의합니다.<button type="button" data-toggle="d-required">내용 보기 ▾</button></span></label>
@@ -371,7 +375,7 @@ $('panel-form').addEventListener('submit', async e => {
       seminarLabel,
       name,
       phone,
-      question: $('f-question').value.trim().slice(0, 200),
+      question: (($('c-duo').checked ? '[2인 동반] ' : '') + $('f-question').value.trim()).slice(0, 200),
       src: SRC,
       marketingConsent: $('c-marketing').checked,
       consentRequired: true,

@@ -48,14 +48,14 @@
 
   /* 리딩 4번 강조 */
   .hero-pill {
-    position: absolute; left: 56px; top: 520px; width: 620px; padding: 6px 28px 22px; border-radius: 34px; color: #fff;
+    position: absolute; left: 56px; top: 520px; width: 620px; padding: 30px 32px 32px; border-radius: 34px; color: #fff;
     background: linear-gradient(115deg, #ff5fa8, #9d4dff); box-shadow: 0 18px 36px rgba(190, 70, 200, .4);
     transform: rotate(-1.5deg); border: 4px solid #fff;
   }
   .hero-pill .n { font-size: 50px; font-weight: 900; letter-spacing: -1px; line-height: 1.15; white-space: nowrap; }
   .hero-pill .n .k { font-size: 36px; letter-spacing: 0; margin-right: 4px; }
   .hero-pill .n b { font-size: 132px; color: #ffe27a; text-shadow: 0 6px 0 rgba(90, 30, 140, .35); vertical-align: -10px; margin: 0 2px; }
-  .hero-pill .d { margin-top: 0; font-size: 28px; font-weight: 700; line-height: 1.4; }
+  .hero-pill .d { margin-top: 12px; font-size: 32px; font-weight: 700; line-height: 1.4; }
   .hero-pill .d em { font-style: normal; color: #ffe27a; }
   .kbubble {
     position: absolute; z-index: 3; left: 778px; top: 708px; padding: 14px 22px; border-radius: 26px 26px 26px 6px;
@@ -81,11 +81,11 @@
   .ticket .left { flex: 1; padding: 44px 48px; }
   .ticket .when { font-size: 50px; font-weight: 900; letter-spacing: -1px; }
   .ticket .when small { font-size: 32px; font-weight: 500; color: #cbbdf5; margin-left: 8px; }
-  .ticket .where { margin-top: 8px; font-size: 32px; font-weight: 500; color: #e7defd; }
+  .ticket .where { margin-top: 8px; font-size: 28px; font-weight: 500; color: #e7defd; }
   .prices { margin-top: 34px; display: flex; gap: 16px; }
   .price { flex: 1; padding: 20px 22px; border-radius: 24px; background: rgba(255, 255, 255, .09); }
   .price p { font-size: 24px; color: #cbbdf5; font-weight: 500; }
-  .price b { display: block; margin-top: 4px; font-size: 48px; font-weight: 900; color: #ffde7a; letter-spacing: -1px; }
+  .price b { display: block; margin-top: 4px; font-size: 40px; white-space: nowrap; font-weight: 900; color: #ffde7a; letter-spacing: -1px; }
   .price b small { font-size: 26px; font-weight: 700; }
   .ticket .perf { width: 0; border-left: 4px dashed rgba(255, 255, 255, .25); margin: 30px 0; position: relative; }
   .ticket .right { width: 330px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
@@ -104,39 +104,39 @@
   <span class="spark" style="left:980px;top:640px;font-size:36px">✦</span>
   <span class="spark" style="left:40px;top:640px;font-size:26px">✦</span>
 
-  <div class="tag"><span class="chip">별빛타로</span><span class="chip line">YEAR-END PARTY</span></div>
+  <div class="tag"><span class="chip">별빛타로</span><span class="chip line">NEW YEAR SEMINAR</span></div>
   <p class="script">you're invited ♡</p>
-  <h1>타로 한 장,<br><span class="hl">연말 파티</span></h1>
+  <h1>타로 한 장,<br><span class="hl">새해 모임</span></h1>
   
   <img class="lumi" src="assets/lumi.png" alt="루미">
   <img class="kkami" src="assets/kkami.png" alt="까미">
-  <p class="kbubble"><em>인생카드</em>도<br>뽑아준대!</p>
-  <div class="sticker">오늘<br>밤!</div>
+  <p class="kbubble"><em>친구</em>랑<br>같이 와!</p>
+  <div class="sticker">1월<br>21일!</div>
 
   <div class="hero-pill">
-    <p class="n"><span class="k">🃏 1:1 타로 리딩</span> 총 <b>4</b>번!</p>
-    <p class="d">한 명의 리더가 아니라 <em>여러 리더에게</em><br>궁금한 거 다~ 물어보세요 💬</p>
+    <p class="n">🃏 1:1 타로 리딩 체험</p>
+    <p class="d"><em>리더와 마주 앉아</em> 새해 고민을<br>직접 물어보세요 💬</p>
   </div>
   <div class="menu">
-    <span>📖 15분 미니 강의</span><span>🍷 뱅쇼 &amp; 디저트</span><span>🎁 루미 굿즈</span>
+    <span>🌱 타로 처음이어도 OK</span><span>👭 둘이 오면 할인</span>
   </div>
 
   <div class="ticket">
     <div class="left">
-      <p class="when">11.28 SAT<small>PM 7:30 – 9:30</small></p>
-      <p class="where">📍 천호역 공간 나인</p>
+      <p class="when">1.21 THU<small id="iv-time">2027년</small></p>
+      <p class="where" id="iv-place">📍 시간·장소는 신청 페이지에서 안내해요</p>
       <div class="prices">
-        <div class="price"><p>1인</p><b>10,000<small>원</small></b></div>
-        <div class="price"><p>2인 동반 시 1인</p><b>7,000<small>원</small></b></div>
+        <div class="price"><p>참가하시면</p><b>1:1 리딩</b></div>
+        <div class="price"><p>2인 함께 오면</p><b>동반 할인</b></div>
       </div>
     </div>
     <div class="perf"></div>
     <div class="right">
-      <div class="qr"><img src="assets/qr.png" alt="당근 신청 QR"></div>
-      <p class="scan">카메라로 찍고<br><em>🥕 당근</em>에서 신청</p>
+      <div class="qr"><img src="assets/qr.png" alt="신청 QR"></div>
+      <p class="scan">카메라로 찍고<br><em>바로 신청</em></p>
     </div>
   </div>
-  <p class="url">daangn.com/kr/group-posts/jbEV4Rwd &nbsp;·&nbsp; Instagram @vkstpk78</p>
+  <p class="url">starrytarotcom.vercel.app/invite &nbsp;·&nbsp; Instagram @vkstpk78</p>
 </div>
 </body>
 </html>

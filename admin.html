@@ -1508,14 +1508,23 @@ function renderDashboard() {
 
   // 유입코드별
   const src = {};
-  const bucket = k => (src[k || '(직접)'] ||= {v: 0, r: 0, a: 0, c: 0, ok: 0});
+  const bucket = k => (src[k || '(직접)'] ||= {v: 0, r: 0, rv: 0, k: 0, a: 0, c: 0, ok: 0});
   (S.visits || []).forEach(v => { bucket(v.src).v += v.n || 0; });
-  rs.forEach(r => bucket(r.src).r++);
+  // 완료율은 방문 집계를 시작한 날 이후의 리딩만 센다 (방문 수와 기간을 맞춘다)
+  const visitSince = (S.visits || []).map(v => v.day).sort()[0];
+  const kstDay = t => new Date(ms(t) + 9 * 36e5).toISOString().slice(0, 10);
+  rs.forEach(r => {
+    const b = bucket(r.src); b.r++;
+    if (visitSince && kstDay(r.createdAt) >= visitSince) b.rv++;
+    if (r.kakaoAt) b.k++;
+  });
   S.applications.forEach(a => bucket(a.src).a++);
   cs.forEach(c => { const b = bucket(c.src); b.c++; if (c.confirmedAt) b.ok++; });
+  const rate = (a, b, goal) => b ? `<span class="badge ${a / b * 100 >= goal ? 'b-done' : 'b-before'}">${(a / b * 100).toFixed(1)}%</span>` : '-';
+  const srcCells = v => `<td>${S.visits ? v.v : '-'}</td><td>${v.r}</td><td>${rate(v.rv, v.v, 25)}</td><td>${v.k}</td><td>${rate(v.k, v.r, 5)}</td><td>${v.a}</td><td>${v.c}</td><td>${v.ok}</td>`;
+  const srcSum = Object.values(src).reduce((t, v) => { Object.keys(v).forEach(k => { t[k] = (t[k] || 0) + v[k]; }); return t; }, {});
   const srcRows = Object.entries(src).sort((a, b) => (b[1].v + b[1].r + b[1].a) - (a[1].v + a[1].r + a[1].a)).map(([k, v]) =>
-    `<tr><td>${esc(k)}</td><td>${S.visits ? v.v : '-'}</td><td>${v.r}</td><td>${v.a}</td><td>${v.c}</td><td>${v.ok}</td></tr>`).join('');
-  const visitSince = (S.visits || []).map(v => v.day).sort()[0];
+    `<tr><td>${esc(k)}</td>${srcCells(v)}</tr>`).join('');
 
   // 실적 점수
   const sc = {};
@@ -1571,12 +1580,41 @@ function renderDashboard() {
     </div>
 
     <div class="panel"><h3>유입 경로별</h3>
-      ${srcRows ? `<div class="table-wrap"><table><thead><tr><th>유입 코드</th><th>방문</th><th>리딩</th><th>세미나 신청</th><th>고객</th><th>확답</th></tr></thead><tbody>${srcRows}</tbody></table></div>`
+      ${srcRows ? `<div class="table-wrap"><table><thead><tr><th>유입 코드</th><th>방문</th><th>리딩</th><th>리딩 완료율</th><th>카톡 상담</th><th>상담 신청률</th><th>세미나 신청</th><th>고객</th><th>확답</th></tr></thead><tbody><tr><td><b>전체</b></td>${srcCells(srcSum)}</tr>${srcRows}</tbody></table></div>`
         : '<div class="muted small">데이터 없음</div>'}
-      <div class="muted small" style="margin-top:8px">링크 뒤에 <span class="code">?src=insta</span> 처럼 붙여 배포하면 여기서 구분돼요.
+      <div class="muted small" style="margin-top:8px">목표: 리딩 완료율 25% · 상담 신청률 5% (리딩을 마친 사람 중 카톡 상담을 누른 비율)</div>
+      <h3 style="margin-top:18px">광고·초대 링크 만들기</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <select class="inp" id="lk-to" aria-label="링크 종류" style="width:auto">
+          <option value="/?src=ad_">광고 → 무료 리딩</option>
+          <option value="/seminar.html?src=ad_">광고 → 세미나 신청</option>
+          <option value="/invite?src=inv_">지인 초대 → 초대장</option>
+        </select>
+        <input class="inp" id="lk-code" maxlength="20" placeholder="영문·숫자 코드 (예: gift1221, a01)" aria-label="구분 코드" style="flex:1;min-width:200px">
+        <button class="btn" type="button" id="lk-copy" disabled>링크 복사</button>
+      </div>
+      <div class="code" id="lk-out" style="margin-top:8px;word-break:break-all"></div>
+      <div class="muted small" style="margin-top:8px">광고마다, 초대하는 사람마다 코드를 다르게 정하면 위 표에서 따로 집계돼요. 주소에 보이는 글자라 실명 대신 번호나 별칭을 써주세요.
         방문은 리딩 사이트를 연 사람 수예요 (같은 사람은 하루 한 번만)${visitSince ? ` · ${esc(visitSince)}부터 집계` : S.visits ? ' · 아직 집계된 방문이 없어요' : ' · 방문 수를 불러오지 못했어요'}.</div>
     </div>`;
 }
+
+/* 광고·초대 링크 만들기 (대시보드 유입 경로별) */
+function trackedLink() {
+  const code = $('#lk-code').value.toLowerCase().replace(/[^a-z0-9_-]/g, '');
+  return code ? 'https://starrytarotcom.vercel.app' + $('#lk-to').value + code : '';
+}
+['input', 'change'].forEach(ev => document.addEventListener(ev, e => {
+  if (!e.target.closest('#lk-code, #lk-to')) return;
+  const url = trackedLink();
+  $('#lk-out').textContent = url || ($('#lk-code').value ? '코드는 영문·숫자로 적어주세요' : '');
+  $('#lk-copy').disabled = !url;
+}));
+document.addEventListener('click', async e => {
+  if (!e.target.closest('#lk-copy')) return;
+  try { await navigator.clipboard.writeText(trackedLink()); toast('링크를 복사했어요'); }
+  catch { toast('복사하지 못했어요. 아래 주소를 직접 복사해 주세요'); }
+});
 
 /* ── 리더·콜러 등록 ── */
 function renderStaff() {

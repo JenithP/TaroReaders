@@ -422,7 +422,7 @@ body{
 .theme-card.locked{border:1px dashed rgba(201,168,76,.4);background:rgba(255,255,255,.02);position:relative}
 .theme-card.locked .t-lock{position:absolute;top:16px;right:18px;font-size:.7rem;color:rgba(232,223,200,.45)}
 .themes-cta{text-align:center;margin-top:22px;padding-top:18px;border-top:1px solid rgba(201,168,76,.25)}
-.themes-cta-text{font-size:.86rem;line-height:1.9}
+.themes-cta-text{font-size:.86rem;line-height:1.9;word-break:keep-all}
 .themes-cta-text .highlight{color:var(--gold2);font-weight:600}
 
 /* ── CODE / KAKAO ── */
@@ -442,6 +442,9 @@ body{
 .kakao-btn:hover{opacity:.85}
 .copy-toast{font-size:.75rem;color:var(--gold2);margin-top:10px;opacity:0;transition:opacity .3s}
 .copy-toast.show{opacity:1}
+.themes-kakao{display:flex;width:100%;justify-content:center;margin:16px 0;border:0;cursor:pointer;font-size:1rem;padding-top:14px;padding-bottom:14px}
+.themes-cta-head{display:block;font-size:1.12rem;font-weight:700;color:var(--gold2);margin-bottom:4px}
+.themes-cta-note{font-size:.8rem;color:rgba(232,223,200,.75);margin-top:8px}
 .code-note{font-size:.72rem;color:rgba(232,223,200,.4);margin-top:6px}
 .seminar-link{display:block;margin-top:14px;font-size:.84rem;color:var(--accent);text-decoration:none}
 .seminar-link:hover{color:var(--gold2)}
@@ -793,16 +796,18 @@ body{
     <div class="dialog-title">✦ 세 장의 카드가 가리키는 주제 ✦</div>
     <div class="themes-sub" id="themes-sub"></div>
     <div class="theme-open" id="theme-open"></div>
+    <button class="kakao-btn themes-kakao" type="button" onclick="consultFromReading()">💬 카톡으로 무료로 더 물어보기</button>
     <div class="theme-locked-list" id="theme-locked"></div>
     <div class="themes-cta">
       <div class="themes-cta-text">
-        남은 두 주제는 화면으로 읽기보다, <span class="highlight">별빛타로 리더와 직접 이야기</span>하며 풀어가는 게 좋아요.
+        <span class="themes-cta-head">🎁 첫 1:1 상담은 무료예요</span>
+        남은 두 주제는 <span class="highlight">별빛타로 리더와 카톡으로 이야기</span>하며 풀어보세요.
       </div>
-      <button class="kakao-btn" style="margin-top:16px;border:0;cursor:pointer" onclick="consultFromReading()">
+      <button class="kakao-btn themes-kakao" type="button" onclick="consultFromReading()">
         <svg width="22" height="22" viewBox="0 0 20 20" fill="none"><path d="M10 2C5.58 2 2 4.91 2 8.5c0 2.3 1.4 4.32 3.5 5.5L4.5 18l4.2-2.8c.42.06.86.1 1.3.1 4.42 0 8-2.91 8-6.5S14.42 2 10 2z" fill="#191919"/></svg>
-        카톡으로 리더와 이어보기
+        카톡으로 무료 상담 받기
       </button>
-      <div class="code-note" style="margin-top:8px">첫 상담 1회 무료 · 전화번호 입력 없이 바로 연결돼요</div>
+      <div class="themes-cta-note">전화번호 입력 없이 바로 연결 · 첫 상담 1회 무료</div>
       <a class="seminar-link" href="#" onclick="navTo('readers');return false">TarotReaders에서 리더 직접 고르기 →</a>
       <a class="seminar-link" href="seminar.html" onclick="this.href = 'seminar.html' + (SRC ? '?src=' + encodeURIComponent(SRC) : '')">카페 세미나에서 리더와 직접 만나기 →</a>
       <div class="skip-link" onclick="skipRegister()">오늘은 여기까지만 볼게요</div>

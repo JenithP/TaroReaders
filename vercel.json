@@ -58,6 +58,11 @@
       "permanent": false
     },
     {
+      "source": "/go/profile",
+      "destination": "/?src=ig_profile&utm_source=instagram&utm_medium=profile",
+      "permanent": false
+    },
+    {
       "source": "/go/reading",
       "destination": "/?src=ig_dm_comment&utm_source=instagram&utm_medium=dm&utm_campaign=comment_auto&utm_content=reading",
       "permanent": false
