@@ -38,6 +38,11 @@
   ],
   "redirects": [
     {
+      "source": "/daily",
+      "destination": "/?view=daily",
+      "permanent": false
+    },
+    {
       "source": "/readers",
       "destination": "/?view=readers",
       "permanent": false

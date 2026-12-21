@@ -449,6 +449,42 @@ body{
 .seminar-link{display:block;margin-top:14px;font-size:.84rem;color:var(--accent);text-decoration:none}
 .seminar-link:hover{color:var(--gold2)}
 
+/* ── 오늘의 행운 카드 (daily.js) ── */
+#section-daily{align-items:flex-start}
+.daily-wrap{margin:auto;width:92%;max-width:440px;background:var(--dialog-bg);border:1px solid var(--gold);border-radius:16px;
+  padding:26px 22px;text-align:center;box-shadow:0 0 60px rgba(155,127,212,.25);word-break:keep-all}
+.daily-date{font-size:.8rem;color:var(--accent);letter-spacing:.06em}
+.daily-title{font-family:'Hahmlet',serif;font-size:1.35rem;font-weight:700;color:var(--gold2);margin:2px 0 8px}
+.daily-sub{font-size:.88rem;line-height:1.7}
+.daily-back .card-back-design{color:var(--gold2);font-size:20px}
+.daily-fan{display:flex;justify-content:center;padding:44px 0 34px}
+.daily-back{width:74px;height:128px;margin:0 -10px;padding:0;border:1.5px solid var(--gold);border-radius:9px;background:var(--purple2);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.5);
+  transform:translateY(calc(var(--i) * var(--i) * 6px)) rotate(calc(var(--i) * 7deg));transition:transform .35s,opacity .5s,box-shadow .35s}
+.daily-back:hover,.daily-back:focus-visible{box-shadow:0 0 22px rgba(232,208,138,.7);outline:none;transform:translateY(-14px) rotate(calc(var(--i) * 7deg))}
+.daily-fan.done .daily-back{pointer-events:none;opacity:0}
+.daily-fan.done .daily-back.chosen{opacity:1;transform:translateY(-10px) scale(1.18) rotateY(180deg);box-shadow:0 0 44px rgba(232,208,138,.9);transition:transform .85s,box-shadow .6s}
+.daily-result{outline:none}
+.daily-result.fresh{animation:dailyIn .6s ease-out both}
+@keyframes dailyIn{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.daily-img{width:112px;height:auto;border:2px solid var(--gold);border-radius:9px;box-shadow:0 0 28px rgba(201,168,76,.45);margin-top:6px}
+.daily-name{color:var(--gold2);font-size:1.02rem;font-weight:600;margin-top:8px}
+.daily-msg{font-size:1rem;line-height:1.7;margin:4px 0 14px}
+.daily-lucky{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dl{border:1px solid rgba(201,168,76,.35);border-radius:12px;padding:12px 6px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;gap:6px}
+.dl-k{font-size:.78rem;color:var(--accent)}
+.dl-sw{width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.75)}
+.dl-em{font-size:26px;line-height:34px;height:34px}
+.dl b{color:var(--gold2);font-size:.95rem;font-weight:600}
+.daily-act{margin-top:14px;font-size:.92rem;line-height:1.7}
+.daily-act span{display:block;font-size:.78rem;color:var(--accent)}
+.daily-more{background:none;border:0;color:var(--accent);font-family:inherit;font-size:.88rem;cursor:pointer;padding:6px}
+.daily-next{font-size:.78rem;color:rgba(232,223,200,.65);margin-top:8px}
+.intro-daily{display:block;width:100%;margin-top:22px;padding:13px 10px;border:1px solid rgba(232,208,138,.6);border-radius:12px;background:rgba(201,168,76,.12);
+  color:var(--gold2);font-family:'Hahmlet',serif;font-size:.92rem;cursor:pointer;word-break:keep-all}
+.intro-daily small{display:block;font-size:.76rem;color:rgba(232,223,200,.75);margin-top:2px}
+@media (prefers-reduced-motion:reduce){.daily-back,.daily-result.fresh{transition:none!important;animation:none}}
+
 /* ── PARTICLES ── */
 .orb{
   position:fixed;border-radius:50%;
@@ -629,6 +665,7 @@ body{
   .pick-arrow{display:none}
 }
 @media(max-width:400px){.tb-logo .t{display:none}}
+@media(max-width:430px){.topbar{padding:0 10px;gap:4px}.tb-logo .t{display:none}.tb-menu{gap:0;margin-left:0}.tb-menu button{padding:6px;font-size:.68rem}.tb-menu button.readers-tab{letter-spacing:0;font-size:.66rem}.tb-account{padding:6px 8px;font-size:.66rem;min-width:0;overflow:hidden;text-overflow:ellipsis}}
 
 @media(max-width:520px){
   .section{align-items:flex-start;padding:92px 0 40px}
@@ -655,6 +692,7 @@ body{
   <button class="tb-logo" onclick="navTo('tarot')">✦ <span class="t">별빛타로</span></button>
   <nav class="tb-menu">
     <button id="nav-tarot" class="on" onclick="navTo('tarot')">AI 타로</button>
+    <button id="nav-daily" onclick="navTo('daily')">오늘의 카드</button>
     <button id="nav-readers" class="readers-tab" onclick="navTo('readers')">TarotReaders</button>
   </nav>
   <button class="tb-account" id="tb-account" onclick="BT.openAccount()">로그인 · 가입</button>
@@ -672,6 +710,7 @@ body{
     <div class="btn-center">
       <button class="btn" id="btn-start" style="display:none" onclick="showInfoSection()">시작하기</button>
     </div>
+    <button class="intro-daily" type="button" onclick="navTo('daily')">🍀 오늘의 행운 카드 뽑기<small>행운의 색 · 행운의 아이템 · 매일 새로 열려요</small></button>
   </div>
 </div>
 
@@ -812,6 +851,15 @@ body{
       <a class="seminar-link" href="seminar.html" onclick="this.href = 'seminar.html' + (SRC ? '?src=' + encodeURIComponent(SRC) : '')">카페 세미나에서 리더와 직접 만나기 →</a>
       <div class="skip-link" onclick="skipRegister()">오늘은 여기까지만 볼게요</div>
     </div>
+  </div>
+</div>
+
+<!-- ══ 오늘의 행운 카드 (내용은 daily.js) ══ -->
+<div class="section" id="section-daily">
+  <div class="daily-wrap">
+    <div class="daily-date" id="daily-date"></div>
+    <h1 class="daily-title">🍀 오늘의 행운 카드</h1>
+    <div id="daily-body" aria-live="polite"></div>
   </div>
 </div>
 
@@ -1250,16 +1298,19 @@ function showSection(id) {
   const el = document.getElementById(id);
   el.classList.add('active');
   el.scrollTop = 0;
-  if (id !== 'section-readers') lastTarotSection = id;
-  document.getElementById('nav-tarot').classList.toggle('on', id !== 'section-readers');
+  const side = id === 'section-readers' || id === 'section-daily';
+  if (!side) lastTarotSection = id;
+  document.getElementById('nav-tarot').classList.toggle('on', !side);
+  document.getElementById('nav-daily').classList.toggle('on', id === 'section-daily');
   document.getElementById('nav-readers').classList.toggle('on', id === 'section-readers');
 }
 
 /* ── 위쪽 메뉴: AI 타로 / TarotReaders ── */
 function navTo(where) {
-  const target = where === 'readers' ? 'section-readers' : lastTarotSection;
+  const target = where === 'readers' ? 'section-readers' : where === 'daily' ? 'section-daily' : lastTarotSection;
   if (document.getElementById(target).classList.contains('active')) return;
-  try { history.replaceState(null, '', where === 'readers' ? '#readers' : location.pathname); } catch(e) {}
+  try { history.replaceState(null, '', where === 'tarot' ? location.pathname : '#' + where); } catch(e) {}
+  if (where === 'daily') openDaily();
   fadeTransition(() => showSection(target));
 }
 
@@ -2017,6 +2068,7 @@ function restart() {
 </script>
 <div id="bt-modal-root"></div>
 <div class="bt-toast" id="bt-toast"></div>
+<script src="daily.js"></script>
 <script type="module" src="members.js"></script>
 </body>
 </html>
