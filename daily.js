@@ -79,7 +79,8 @@
         </div>
         <div class="daily-act"><span>오늘의 작은 행동</span>${act}</div>
         <button type="button" class="kakao-btn themes-kakao" data-daily-consult>💬 리더에게 무료로 물어보기</button>
-        <button type="button" class="daily-more" data-daily-tarot>세 장 카드로 더 깊이 보기 →</button>
+        <div class="daily-ask">마음 속 고민이 있나요?</div>
+        <button type="button" class="daily-more" data-daily-tarot>🔮 카드 세 장 뽑고 고민 해결하기</button>
         <div class="daily-next">새 카드는 밤 12시에 열려요. 내일 또 만나요 ✦</div>
       </div>`;
     if (fresh) $('daily-body').firstElementChild.focus({ preventScroll: true });
