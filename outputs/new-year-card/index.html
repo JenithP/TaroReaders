@@ -343,7 +343,25 @@ const pose = n => n === 'pray' ? 'assets/kkami.png' : `assets/cat-${n}.webp`;
 /* ── 소리: 저작권이 끝난 옛 노래를 오락실 음색(사각파·삼각파)으로 그 자리에서 연주한다 ── */
 let ac, out, song = null, quiet = false;
 const HZ = n => 440 * 2 ** ((n - 69) / 12);
-function audio() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = quiet ? 0 : .5; out.connect(ac.destination); } ac.resume(); }
+const VOL = 1.5;
+let hush = null;                              // 아이폰 구버전용 무음 트랙
+function audio() {
+  if (!ac) {
+    // 아이폰은 무음 모드에서 웹 소리를 막는다. 음악 앱처럼 '재생'으로 알려서 들리게 한다 (끄려면 소리 끄기 버튼)
+    if (navigator.audioSession) { try { navigator.audioSession.type = 'playback'; } catch (e) {} }
+    else if (/iP(hone|ad|od)/.test(navigator.userAgent)) {
+      const n = 8000, b = new DataView(new ArrayBuffer(44 + n)), w = (o, t) => [...t].forEach((c, k) => b.setUint8(o + k, c.charCodeAt(0)));
+      w(0, 'RIFF'); b.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); b.setUint32(16, 16, true); b.setUint16(20, 1, true); b.setUint16(22, 1, true); b.setUint32(24, 8000, true); b.setUint32(28, 8000, true); b.setUint16(32, 1, true); b.setUint16(34, 8, true); w(36, 'data'); b.setUint32(40, n, true);
+      for (let k = 0; k < n; k++) b.setUint8(44 + k, 128);
+      hush = new Audio(URL.createObjectURL(new Blob([b.buffer], { type: 'audio/wav' }))); hush.loop = true;
+    }
+    ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = quiet ? 0 : VOL;
+    const lim = ac.createDynamicsCompressor(); lim.threshold.value = -10; lim.ratio.value = 12; lim.attack.value = .003; out.connect(lim).connect(ac.destination);
+  }
+  wake();
+}
+function wake() { if (!ac || document.hidden) return; if (ac.state !== 'running') ac.resume().catch(() => {}); if (hush && hush.paused && !quiet) hush.play().catch(() => {}); }
+['touchend', 'click'].forEach(e => document.addEventListener(e, wake, true));   // 카톡 안에서 멈춰 있던 소리도 다음 터치에 되살린다
 function beep(note, t, len, type, vol) {
   const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = HZ(note);
   g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + len * .7); g.gain.linearRampToValueAtTime(0, t + len * .95); o.connect(g).connect(out); o.start(t); o.stop(t + len); return o;
@@ -359,19 +377,19 @@ const SONGS = {
 function stop() { if (song) { clearTimeout(song.t); song.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); song = null; } }
 function play(name) {
   stop(); try { audio(); } catch (e) { return; }
-  const S = SONGS[name], me = song = { nodes: [] }, q = 60 / S.bpm, vol = name === 'jingle' ? .09 : .12;
+  const S = SONGS[name], me = song = { nodes: [] }, q = 60 / S.bpm, vol = name === 'jingle' ? .16 : .2;
   const total = S.mel.reduce((a, x, i) => i % 2 ? a + x : a, 0);
   (function loop(t0) {
     if (song !== me) return; me.nodes = me.nodes.slice(-160);
     let t = t0; for (let i = 0; i < S.mel.length; i += 2) { me.nodes.push(beep(S.mel[i] + 12, t, S.mel[i + 1] * q, 'square', vol)); t += S.mel[i + 1] * q; }
-    S.bass.forEach((b, k) => { for (let j = 0; j < 4; j++) { const at = S.lead + k * 4 + j; if (at < total) me.nodes.push(beep(b + (j % 2 ? 7 : 0), t0 + at * q, q * .8, 'triangle', .3)); } });
+    S.bass.forEach((b, k) => { for (let j = 0; j < 4; j++) { const at = S.lead + k * 4 + j; if (at < total) me.nodes.push(beep(b + 12 + (j % 2 ? 7 : 0), t0 + at * q, q * .8, 'triangle', .3)); } });
     me.t = setTimeout(() => loop(t0 + total * q), (t0 + total * q - ac.currentTime - .4) * 1000);
   })(ac.currentTime + .08);
 }
 function fx(notes, step, type = 'square', vol = .16) { try { audio(); notes.forEach((n, i) => [].concat(n).forEach(m => beep(m, ac.currentTime + i * step, i === notes.length - 1 ? step * 4 : step, type, vol))); } catch (e) {} }
 const fanfare = () => fx([67, 67, 67, [72, 64], [67, 60], [72, 64], [76, 72, 67, 60]], .13, 'square', .1);
-$('b-snd').onclick = () => { quiet = !quiet; if (out) out.gain.value = quiet ? 0 : .5; $('b-snd').textContent = quiet ? '소리 켜기' : '소리 끄기'; $('b-snd').setAttribute('aria-pressed', quiet); };
-document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+$('b-snd').onclick = () => { quiet = !quiet; if (out) out.gain.value = quiet ? 0 : VOL; if (hush) quiet ? hush.pause() : wake(); $('b-snd').textContent = quiet ? '소리 켜기' : '소리 끄기'; $('b-snd').setAttribute('aria-pressed', quiet); };
+document.addEventListener('visibilitychange', () => { if (ac) { if (document.hidden) { ac.suspend(); if (hush) hush.pause(); } else wake(); } });
 
 /* ── 까미 찾기: 동그라미 15개, 20초, 잡을수록 빨리 숨는다 ── */
 const SEC = 20, HOLES = 15;
