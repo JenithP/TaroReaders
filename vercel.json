@@ -14,6 +14,10 @@
       "destination": "/outputs/online-invitation/:path*"
     },
     {
+      "source": "/newyear/:path*",
+      "destination": "/outputs/new-year-card/:path*"
+    },
+    {
       "source": "/privacy",
       "destination": "/privacy.html"
     },
@@ -60,6 +64,11 @@
     {
       "source": "/invite",
       "destination": "/invite/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/newyear",
+      "destination": "/newyear/index.html",
       "permanent": false
     },
     {

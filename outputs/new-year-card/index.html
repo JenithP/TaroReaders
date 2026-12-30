@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>까미를 찾아라!</title>
+<meta name="theme-color" content="#1b1140">
+<meta property="og:type" content="website">
+<meta property="og:title" content="까미를 찾아라!">
+<meta property="og:description" content="까미를 찾아서 새해 운세를 읽어봐!!">
+<meta property="og:image" content="https://starrytarotcom.vercel.app/outputs/new-year-card/og.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#241646;--night:#1b1140;--violet:#6d4bc3;--gold:#ffd35c;--coral:#ff7d5e;--cream:#fff6e4;--line:#d9cdf0}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--night)}
+body{font-family:'Noto Sans KR',sans-serif;color:var(--ink);word-break:keep-all;overflow-wrap:anywhere;line-height:1.55}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+[hidden]{display:none!important}
+h1,h2,.jua{font-family:'Jua','Noto Sans KR',sans-serif;font-weight:400;line-height:1.28;text-wrap:balance}
+.app{position:relative;width:100%;max-width:480px;min-height:100vh;min-height:100dvh;margin:0 auto;overflow:hidden}
+.btn{display:block;width:100%;min-height:56px;padding:14px 18px;border-radius:16px;font-family:'Jua',sans-serif;font-size:1.16rem;text-align:center;text-decoration:none;
+  background:var(--gold);color:var(--ink);box-shadow:0 5px 0 #c8901f}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #c8901f}
+.btn.sub{background:#fff;box-shadow:inset 0 0 0 2px var(--ink);color:var(--ink)}
+.btn.sub:active{transform:none;background:#f2ebff}
+
+/* ── 받는 화면 ── */
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(64px + env(safe-area-inset-top)) 22px max(26px,env(safe-area-inset-bottom));text-align:center}
+#play{height:100vh;height:100dvh;min-height:560px;color:#fff;background:linear-gradient(#150c35,#3a2378 70%,#5b3a9e)}
+.stars{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1.2px,transparent 1.6px),radial-gradient(#ffe7a0 1px,transparent 1.5px);background-size:97px 113px,61px 79px;background-position:12px 20px,40px 51px;opacity:.5;
+  -webkit-mask:linear-gradient(#000,transparent 70%);mask:linear-gradient(#000,transparent 70%)}
+.grow{flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.scene h1{font-size:clamp(1.75rem,8vw,2.3rem)}
+.scene p{font-size:1rem}
+.kk{height:min(44vh,360px);filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
+.title{gap:4px}
+.logo{display:block;font-family:'Jua';font-size:min(16vw,4.4rem);line-height:1.36;color:var(--gold);white-space:nowrap;text-align:left}
+.logo>span{display:block}
+.logo i{position:relative;display:inline-block;font-style:normal}
+.logo i:nth-child(1){transform:rotate(-7deg)}.logo i:nth-child(2){transform:rotate(5deg) translateY(-3px)}.logo i:nth-child(3){transform:rotate(-4deg) translateY(4px)}
+.logo .ear{position:absolute;left:4%;top:-.03em;width:92%}
+.logo .bang{color:var(--coral);transform:rotate(12deg)}
+.me{position:relative;flex:none;width:38%}
+.me img{display:block;width:100%;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4));animation:peek 1.6s ease-in-out infinite alternate}
+.me b{display:block;width:max-content;margin:0 auto 10px;padding:4px 12px;border-radius:10px;background:#fff;color:var(--ink);font-family:'Jua';font-weight:400}
+@keyframes peek{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+.mini{display:flex;align-items:center;gap:8px}.mini img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--gold)}
+#s-intro .btn{margin-top:18px}
+
+#s-game{background:#fff;color:var(--ink);padding-left:14px;padding-right:14px;user-select:none;-webkit-user-select:none}
+.hud{display:flex;align-items:center;justify-content:space-between;width:100%;padding:0 6px;font-family:'Jua';font-size:1.5rem}
+.time{width:100%;height:12px;margin:8px 0 0;border:3px solid var(--ink);border-radius:8px;overflow:hidden}.time i{display:block;height:100%;background:var(--coral)}
+.hud b{font-weight:400;font-size:2.1rem;color:var(--coral)}
+#s-game p{min-height:1.6em;margin:2px 0 8px;font-weight:500}
+.holes{container-type:size;flex:1;min-height:0;width:100%;display:grid;grid-template:repeat(5,1fr)/repeat(3,1fr);gap:10px;place-items:center;touch-action:manipulation}
+.hole{position:relative;width:min(calc((100cqw - 20px)/3),calc((100cqh - 40px)/5));aspect-ratio:1;border-radius:50%;background:#efe8fb;border:4px solid var(--ink);overflow:hidden;touch-action:none}
+.hole img{position:absolute;left:50%;top:9%;height:150%;transform:translate(-50%,82%);transition:transform .08s ease-out;pointer-events:none}
+.hole.up img{transform:translate(-50%,0)}
+.hole.hit{background:var(--gold)}
+.hole.hit img{top:4%;transform:translate(-50%,0) scale(1.06)}
+.plus{position:absolute;z-index:3;font-family:'Jua';font-size:1.9rem;color:var(--coral);-webkit-text-stroke:6px #fff;paint-order:stroke fill;pointer-events:none}
+#s-luck{background:var(--gold);color:var(--ink)}
+#s-luck .kk{height:min(34vh,290px);filter:none}
+#s-luck .big{font-size:clamp(2.1rem,10vw,2.7rem);line-height:1.22}
+.score{padding:4px 16px;margin-bottom:8px;border-radius:12px;background:var(--ink);color:#fff;font-family:'Jua'}
+.color{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0;font-weight:500}
+.color i{width:34px;height:34px;border-radius:50%;border:3px solid var(--ink);flex:none}
+.ticket{width:100%;margin-bottom:20px;padding:14px 16px;border-radius:14px;background:#fffdf7;border:3px solid var(--ink)}
+.ticket small{display:block;font-size:.86rem;color:#65557f}
+.ticket span{font-family:'Jua';font-size:1.3rem;line-height:1.35}
+#s-tarot{background:linear-gradient(#2c1b63,#8a4fa8)}
+.draw{gap:6px}.draw .lumi{height:min(25vh,205px)}
+.bubble{max-width:180px;padding:12px 16px;border-radius:18px 18px 18px 3px;background:#fff;color:var(--ink);font-size:1.25rem!important;text-align:left}
+.card{position:relative;flex:none;height:min(39vh,320px);aspect-ratio:2/3;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.9,.4,1)}
+.card.open{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:14px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 20px rgba(0,0,0,.35)}
+.back{display:flex;align-items:center;justify-content:center;background:var(--night);border:4px solid var(--gold)}.back svg{width:52%}
+.front{transform:rotateY(180deg)}.front img{display:block;width:100%;height:100%;object-fit:cover}
+.told{min-height:128px;width:100%;padding-top:14px}.told h2{font-size:1.4rem;color:var(--gold);margin-bottom:4px}
+#s-luck .btn{background:var(--ink);color:#fff;box-shadow:none}
+#bits{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#bits i{position:absolute;left:50%;top:42%;width:12px;height:18px;border-radius:3px}
+.snd{position:absolute;z-index:9;top:calc(10px + env(safe-area-inset-top));left:10px;min-height:44px;padding:8px 14px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+
+#end{position:relative;background:linear-gradient(#ff9b6b,#ffd08a 360px,var(--cream) 640px);padding:calc(66px + env(safe-area-inset-top)) 22px max(36px,env(safe-area-inset-bottom))}
+#end .sun{position:absolute;left:50%;top:128px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:#fff0b8;animation:rise 1.4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes rise{from{transform:translateY(190px);opacity:0}}
+#end h1{position:relative;text-align:center;font-size:clamp(1.7rem,7.6vw,2.15rem)}
+.duo{position:relative;display:flex;justify-content:center;align-items:flex-end;height:248px;margin-top:10px}
+.duo img:first-child{height:236px}.duo img:last-child{height:172px;margin-left:-14px}
+.letter{position:relative;margin-top:-10px;padding:26px 22px 20px;border-radius:6px;background:#fffdf7;box-shadow:0 10px 26px rgba(150,70,30,.2)}
+.letter p{font-family:'Nanum Pen Script',cursive;font-size:1.75rem;line-height:1.32;white-space:pre-wrap}
+.letter .sig{text-align:right;margin-top:10px}
+.rec{margin:18px 0 22px;padding:14px 0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.rec div{display:flex;gap:14px;justify-content:space-between;padding:3px 0;font-size:.96rem}
+.rec dt{flex:none;color:#6b5a85}.rec dd{font-weight:700;text-align:right}
+.stack{display:grid;gap:14px}
+.who{margin-top:22px;padding:22px 20px;border-radius:20px;background:var(--night);color:#fff}
+.who h2{font-size:1.35rem;margin-bottom:8px}
+.who p{color:#ddd2f5;font-size:.96rem;margin-bottom:16px}
+
+/* ── 만드는 화면 ── */
+#make{background:var(--cream);padding-bottom:118px}
+.hero{position:relative;padding:max(30px,env(safe-area-inset-top)) 22px 26px;background:linear-gradient(#1b1140,#4a2e8f);color:#fff;overflow:hidden}
+.hero h1{position:relative;font-size:clamp(1.8rem,8.4vw,2.35rem)}
+.hero p{position:relative;margin-top:10px;padding-right:112px;color:#ddd2f5;font-size:.98rem}
+.hero img{position:absolute;right:8px;bottom:-34px;height:186px}
+.sec{padding:26px 22px 0}
+.sec h2{font-size:1.28rem}
+.hint{font-size:.88rem;color:#65557f;margin:2px 0 12px}
+label.f{display:block;font-size:.88rem;font-weight:700}
+.in{width:100%;min-height:50px;margin-top:5px;padding:11px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;font-size:16px;font-weight:400}
+.in:focus{outline:0;border-color:var(--violet)}
+.in.bad{border-color:#d2371e}
+.err{color:#b32a13;font-size:.88rem;font-weight:500;margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.moods{display:flex;flex-wrap:wrap;gap:8px}
+.moods button{min-height:46px;padding:9px 16px;border-radius:23px;border:2px solid var(--line);background:#fff;font-weight:500}
+.moods button[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:#fff}
+.slot{margin-top:12px;padding:12px;border-radius:16px;background:#fff;border:2px solid var(--line)}
+.slot .in{border-width:0 0 2px;border-radius:0;padding:8px 4px;min-height:44px;margin-top:8px}
+.seg{display:flex;background:#eee7fb;border-radius:11px;padding:3px}
+.seg button{flex:1;min-height:44px;border-radius:9px;font-weight:500;font-size:.95rem}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+textarea.in{min-height:132px;resize:vertical;font-family:'Nanum Pen Script',cursive;font-size:1.6rem;line-height:1.3}
+.cnt{text-align:right;font-size:.82rem;color:#65557f}
+.bar{position:fixed;z-index:5;left:50%;bottom:0;transform:translateX(-50%);width:100%;max-width:480px;display:grid;grid-template-columns:1fr 1.8fr;gap:10px;padding:12px 18px max(18px,env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--line)}
+
+.modal{position:fixed;inset:0;z-index:20;background:rgba(20,10,50,.86);display:flex;align-items:center;justify-content:center;padding:18px}
+.sheet{width:100%;max-width:400px;max-height:100%;overflow:auto;padding:20px;border-radius:20px;background:var(--cream);display:grid;gap:14px;text-align:center}
+.sheet h2{font-size:1.4rem}
+.sheet img{display:block;max-height:56vh;margin:0 auto;border-radius:12px}
+.sheet .msg{padding:12px;border-radius:12px;background:#fff;text-align:left;font-size:.9rem;max-height:130px;overflow:auto;word-break:break-all;user-select:all;-webkit-user-select:all}
+.toast{position:fixed;z-index:30;left:50%;bottom:110px;transform:translateX(-50%);padding:12px 20px;border-radius:14px;background:var(--ink);color:#fff;font-weight:500;width:max-content;max-width:88vw;text-align:center}
+.back-edit{position:fixed;z-index:10;top:calc(10px + env(safe-area-inset-top));right:10px;min-height:44px;padding:8px 14px;border-radius:12px;background:#fff;color:var(--ink);font-weight:700;font-size:.9rem;box-shadow:0 3px 10px rgba(0,0,0,.3)}
+@media (max-height:640px){.kk{height:34vh}#s-luck .kk{height:24vh}.draw .lumi{height:96px;margin-top:14px}.card{height:35vh}}
+@media (prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;animation-iteration-count:1!important;transition-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main class="app">
+
+<section id="make" hidden>
+  <header class="hero"><div class="stars"></div>
+    <h1>새해 인사 대신<br>까미를 보내세요</h1>
+    <p>친구가 까미 찾기 게임을 끝내야 내가 쓴 메시지가 열립니다. 꽝도 숨길 수 있습니다.</p>
+    <img src="assets/kkami.png" alt="두 손을 모은 검은 고양이 까미">
+  </header>
+  <div class="sec">
+    <div class="two">
+      <label class="f">받는 사람<input class="in" id="f-to" maxlength="10" placeholder="민지" autocomplete="off"></label>
+      <label class="f">보내는 사람<input class="in" id="f-from" maxlength="10" placeholder="지수" autocomplete="off"></label>
+    </div>
+    <p class="err" id="err" role="alert" hidden>받는 사람과 보내는 사람 이름을 적어주세요.</p>
+  </div>
+  <div class="sec"><h2>어떤 사이인가요?</h2><p class="hint">고르면 아래 내용이 채워집니다. 그대로 보내도 됩니다.</p><div class="moods" id="moods"></div></div>
+  <div class="sec"><h2>숨겨둘 선물 세 개</h2><p class="hint">게임이 끝나면 이 중 하나가 나옵니다. <b id="odds"></b><br>덕담·꽝·쿠폰을 고르고, 여기에 맞는 메시지를 적어주세요!!</p><div id="slots"></div></div>
+  <div class="sec"><h2>마지막에 보여줄 송년 메시지</h2><p class="hint">꽝이 나와도 이 메시지는 꼭 보입니다.</p>
+    <textarea class="in" id="f-letter" maxlength="150" aria-label="송년 메시지"></textarea><p class="cnt" id="cnt"></p></div>
+  <div class="bar"><button class="btn sub" id="b-try">미리 해보기</button><button class="btn" id="b-send">까미 보내기</button></div>
+</section>
+
+<section id="play" hidden><div class="stars"></div>
+  <div class="scene" id="s-intro">
+    <p class="jua" id="i-title" style="font-size:1.3rem"></p>
+    <div class="grow title"><span class="logo" role="img" aria-label="까미를 찾아라!"><span aria-hidden="true"><i><svg class="ear" viewBox="0 0 100 34" aria-hidden="true"><path d="M8 34L16 3 44 25zM92 34L84 3 56 25z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M17 27l4-13 12 10zM83 27l-4-13-12 10z" fill="#ff9d94"/></svg>까</i><i>미</i><i>를</i></span><span aria-hidden="true"><i><svg class="ear" viewBox="0 0 100 34" aria-hidden="true"><path d="M8 34L16 3 44 25zM92 34L84 3 56 25z" fill="currentColor" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M17 27l4-13 12 10zM83 27l-4-13-12 10z" fill="#ff9d94"/></svg>찾</i><i>아</i><i>라</i><i class="bang">!</i></span></span><span class="me"><b>얘가 까미</b><img id="i-cat" src="assets/cat-glare.webp" alt="검은 고양이 까미"></span></div>
+    <p class="jua" id="i-hook" style="font-size:1.45rem;color:var(--gold);margin-bottom:8px">까미를 찾아서<br><span class="yr">내년</span> 운세를 읽어봐!!</p>
+    <p id="i-text"></p>
+    <button class="btn" id="b-wake">까미 잡으러 가기</button>
+  </div>
+  <div class="scene" id="s-game" hidden>
+    <div class="hud"><span class="mini"><img src="assets/cat-glare.webp" alt="">까미를 찾아라!</span><span><b id="g-n">0</b>점</span></div><div class="time"><i id="g-time"></i></div>
+    <p id="g-say" aria-live="polite"></p>
+    <div class="holes" id="holes"></div>
+  </div>
+  <div class="scene" id="s-luck" hidden><div id="bits"></div>
+    <div class="grow"><img class="kk" id="l-cat" src="assets/cat-cheer.webp" alt="만세 하는 검은 고양이"></div>
+    <p class="score" id="l-score"></p>
+    <p class="jua" id="l-who" style="font-size:1.25rem"></p>
+    <h1 class="big" id="l-luck" tabindex="-1" style="outline:0"></h1>
+    <p class="color"><i id="l-dot"></i><span id="l-color"></span></p>
+    <div class="ticket"><small id="l-from"></small><span id="l-text"></span></div>
+    <button class="btn" id="b-luck">확인</button>
+  </div>
+  <div class="scene" id="s-tarot" hidden>
+    <div class="grow draw"><img class="lumi" src="/lumi.webp" alt="등불과 카드를 든 꼬마 마녀"><p class="bubble jua" id="t-say"></p></div>
+    <button class="card" id="t-card" aria-label="카드 뒤집기"><span class="face back"><svg viewBox="0 0 60 90" aria-hidden="true"><path d="M38 28a19 19 0 1 0 8 30 16 16 0 0 1-8-30z" fill="#ffd35c"/><path d="M46 14l2.4 5.6 6 .5-4.6 4 1.4 6-5.2-3.2-5.2 3.200 1.4-6-4.6-4 6-.5z" fill="#ffd35c"/></svg></span><span class="face front"><img id="t-img" alt=""></span></button>
+    <div class="told"><p id="t-hint">카드를 눌러 뒤집어 보세요</p><div id="t-told" hidden><h2 id="t-name" tabindex="-1" style="outline:0"></h2><p id="t-text"></p></div></div>
+    <button class="btn" id="b-letter" style="visibility:hidden"></button>
+  </div>
+</section>
+
+<section id="end" hidden><div class="sun"></div>
+  <h1>한 해 동안 고생 많았습니다<br>새해 복 많이 받으세요</h1>
+  <div class="duo"><img src="/lumi-happy.webp" alt="두 손을 모은 꼬마 마녀"><img src="assets/cat-bow.webp" alt="허리 숙여 새해 인사하는 검은 고양이"></div>
+  <article class="letter"><p id="e-letter"></p><p class="sig" id="e-sig"></p></article>
+  <aside class="who"><h2>새해, 별빛타로 인스타에서<br><span class="yr">내년</span> 운을 점쳐보세요</h2>
+    <p>방금 뽑은 카드의 다음 이야기가 궁금하다면 놀러 오세요.</p>
+    <a class="btn" id="a-ig" href="https://www.instagram.com/vkstpk78" target="_blank" rel="noopener">인스타에서 <span class="yr">내년</span> 운 보기</a></aside>
+  <dl class="rec"><div><dt>까미 찾기</dt><dd id="e-time"></dd></div><div><dt>새해 카드</dt><dd id="e-tarot"></dd></div><div><dt>받은 선물</dt><dd id="e-card"></dd></div><div><dt>행운의 색</dt><dd id="e-color"></dd></div></dl>
+  <div class="stack"><button class="btn" id="b-reply"></button><button class="btn sub" id="b-img">결과 이미지 저장</button></div>
+</section>
+</main>
+<button class="snd" id="b-snd" aria-pressed="false" hidden>소리 끄기</button>
+<button class="back-edit" id="b-edit" hidden>수정하기</button>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title"><div class="sheet"><h2 id="m-title"></h2><img id="m-img" alt="연하장 결과 이미지" hidden><p id="m-note"></p><div class="msg" id="m-msg" hidden></div><button class="btn" id="m-ok"></button><button class="btn sub" id="m-close">닫기</button></div></div>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const IG = '@vkstpk78', KIND = ['덕담', '꽝', '쿠폰'], CLS = ['', 'bomb', 'coupon'];
+// 링크에는 기본 문구와 다른 부분만 담긴다. 이미 보낸 연하장이 바뀌지 않도록, 아래 문구는 고치지 말고 새 항목을 뒤에 추가한다.
+const MOODS = [
+  { name: '장난치는 친구', cards: [[1, '꽝. 그래도 넌 귀여움'], [0, '2027년은 뭘 해도 되는 해'], [2, '커피 한 잔. 유효기간은 내 기분']], letter: '한 해 동안 나랑 놀아줘서 고마웠어. 새해엔 돈 많이 벌어서 나 맛있는 거 사줘. 새해 복 많이 받아!' },
+  { name: '고마운 사람', cards: [[0, '애쓴 만큼 다 돌아오는 해'], [0, '좋은 소식이 먼저 찾아오는 해'], [2, '힘든 날 전화 한 통, 언제든']], letter: '지난 한 해 정말 고마웠어요. 덕분에 버틴 날이 많았습니다. 새해에는 좋은 일이 더 자주 찾아가길 바랄게요.' },
+  { name: '부모님·어른', cards: [[0, '아픈 데 없이 웃을 일만 가득'], [0, '걸음마다 복이 따르는 해'], [2, '안마 30분 이용권']], letter: '늘 건강하시고 웃을 일 많은 한 해 되세요. 자주 연락드리겠습니다. 새해 복 많이 받으세요.' },
+  { name: '좋아하는 사람', cards: [[0, '보고 싶은 사람을 자주 보는 해'], [2, '나랑 저녁 한 끼'], [1, '꽝. 대신 내가 연락할게']], letter: '새해에 제일 먼저 생각나서 보내. 우리 더 자주 보자. 새해 복 많이 받아.' },
+  { name: '전부 꽝', cards: [[1, '꽝'], [1, '이것도 꽝'], [1, '셋 다 꽝이었음']], letter: '꽝만 넣어서 미안. 진짜 복은 여기 있어. 새해 복 많이 받아!' },
+];
+const YEAR = Date.now() < Date.parse('2027-01-01T00:00:00+09:00') ? '내년' : '올해';   // 해가 바뀌면 '올해 운'
+document.querySelectorAll('.yr').forEach(e => e.textContent = YEAR);
+
+/* ── 링크: 내용은 전부 # 뒤에 담겨 서버로 가지 않는다. 카톡에서 접히지 않게 한글을 15비트로 줄인다 ── */
+const B64 = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+function pack(s) {
+  let bits = '';
+  const put = (v, n) => { bits += v.toString(2).padStart(n, '0'); };
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (c >= 0xAC00 && c <= 0xD7A3) { put(1, 1); put(c - 0xAC00, 14); }
+    else if (c < 128) { put(0, 2); put(c, 7); }
+    else { put(1, 2); put(c, 16); }
+  }
+  put(0, 2); put(3, 7);                       // 끝 표시
+  while (bits.length % 6) bits += '0';
+  return bits.match(/.{6}/g).map(b => B64[parseInt(b, 2)]).join('');
+}
+function unpack(t) {
+  const bits = [...t].map(c => { const v = B64.indexOf(c); if (v < 0) throw 0; return v.toString(2).padStart(6, '0'); }).join('');
+  let p = 0, out = '';
+  const get = n => { if (p + n > bits.length) throw 0; const v = parseInt(bits.slice(p, p + n), 2); p += n; return v; };
+  for (;;) {
+    if (get(1)) { out += String.fromCharCode(0xAC00 + get(14)); continue; }
+    if (get(1)) { out += String.fromCharCode(get(16)); continue; }
+    const c = get(7); if (c === 3) return out; out += String.fromCharCode(c);
+  }
+}
+const SEP = '\x1f';
+function encode(d) {
+  const m = MOODS[d.mood], v = (a, b) => a === b ? '' : a;
+  return pack([d.mood, d.to, d.from, ...d.cards.map((c, i) => c[0] + v(c[1], m.cards[i][1])), v(d.letter, m.letter)].join(SEP).replace(/\x1f+$/, ''));
+}
+function decode(t) {
+  try {
+    const a = unpack(t).split(SEP), m = MOODS[a[0]];
+    if (!m || !a[1] || !a[2]) return null;
+    return { mood: +a[0], to: a[1].slice(0, 10), from: a[2].slice(0, 10),
+      cards: m.cards.map((c, i) => { const s = a[3 + i] || ''; return [KIND[s[0]] ? +s[0] : c[0], (s.slice(1) || c[1]).slice(0, 24)]; }),
+      letter: (a[6] || m.letter).slice(0, 150) };
+  } catch (e) { return null; }
+}
+const josa = (w, a, b) => { const c = w.charCodeAt(w.length - 1); return w + (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28 ? a : b); };
+const toast = t => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => $('toast').hidden = true, 2400); };
+const show = id => { ['make', 'play', 'end'].forEach(x => $(x).hidden = x !== id); scrollTo(0, 0); };
+const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+/* ── 만들기 ── */
+const clone = i => ({ mood: i, cards: MOODS[i].cards.map(c => [...c]), letter: MOODS[i].letter });
+let D = { to: '', from: '', ...clone(0) };
+function setMood(i) {                         // 직접 고친 칸은 그대로 두고, 손대지 않은 칸만 바꾼다
+  const o = MOODS[D.mood], n = clone(i);
+  D.cards = D.cards.map((c, k) => c[1] && c[1] !== o.cards[k][1] ? c : n.cards[k]);
+  if (!D.letter || D.letter === o.letter) D.letter = n.letter;
+  D.mood = i; form();
+}
+function odds() {
+  const n = D.cards.filter(c => c[0] === 1).length;
+  $('odds').textContent = ['지금은 꽝이 없습니다.', '꽝 확률 3분의 1.', '꽝 확률 3분의 2.', '무조건 꽝입니다.'][n];
+}
+const input = (val, max, label, on) => { const e = el('input', 'in'); e.value = val; e.maxLength = max; e.setAttribute('aria-label', label); e.oninput = () => on(e.value); return e; };
+function form() {
+  $('f-to').value = D.to; $('f-from').value = D.from; $('f-letter').value = D.letter; $('cnt').textContent = D.letter.length + ' / 150';
+  $('moods').replaceChildren(...MOODS.map((m, i) => { const b = el('button', '', m.name); b.setAttribute('aria-pressed', i === D.mood); b.onclick = () => { setMood(i); $('moods').children[i].focus(); }; return b; }));
+  $('slots').replaceChildren(...D.cards.map((c, i) => {
+    const s = el('div', 'slot'), g = el('div', 'seg');
+    KIND.forEach((k, n) => { const b = el('button', '', k); b.setAttribute('aria-pressed', c[0] === n); b.onclick = () => { D.cards[i][0] = n; [...g.children].forEach((x, j) => x.setAttribute('aria-pressed', j === n)); odds(); }; g.append(b); });
+    s.append(g, input(c[1], 24, '선물 ' + (i + 1) + ' 문구', v => D.cards[i][1] = v)); return s;
+  }));
+  odds();
+}
+$('f-to').oninput = e => { D.to = e.target.value; check(true); };
+$('f-from').oninput = e => { D.from = e.target.value; check(true); };
+$('f-letter').oninput = e => { D.letter = e.target.value; $('cnt').textContent = D.letter.length + ' / 150'; };
+function check(quiet) {
+  const bad = [['f-to', D.to], ['f-from', D.from]].filter(x => !x[1].trim()).map(x => x[0]);
+  if (quiet) { if (!bad.length) $('err').hidden = true; ['f-to', 'f-from'].forEach(i => bad.includes(i) || $(i).classList.remove('bad')); return; }
+  ['f-to', 'f-from'].forEach(i => $(i).classList.toggle('bad', bad.includes(i)));
+  $('err').hidden = !bad.length;
+  if (bad.length) { $(bad[0]).focus(); $(bad[0]).scrollIntoView({ block: 'center' }); }
+  return !bad.length;
+}
+function clean() {                            // 비운 칸은 기본 문구로
+  const m = MOODS[D.mood], t = s => s.replace(/[\x00-\x09\x0b-\x1f]/g, '').trim();
+  return { mood: D.mood, to: t(D.to), from: t(D.from), cards: D.cards.map((c, i) => [c[0], t(c[1]) || m.cards[i][1]]), letter: t(D.letter) || m.letter };
+}
+async function copy(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  const a = el('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
+}
+$('b-send').onclick = async () => {
+  if (!check()) return;
+  const d = clean(), url = location.origin + location.pathname + '#' + encode(d);
+  const text = `${d.to}, ${josa(d.from, '이', '가')} 까미를 보냈어. 게임을 끝내야 메시지가 열린대.`;
+  if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  const msg = text + '\n' + url, ok = await copy(msg);
+  modal({ title: ok ? '복사했습니다' : '아래 내용을 복사하세요', note: `${d.to}님과의 대화방에 붙여넣으면 까미가 출발합니다.`, msg, ok: '다시 복사하기', on: async () => toast(await copy(msg) ? '복사했습니다' : '글을 길게 눌러 복사하세요') });
+};
+$('b-try').onclick = () => { if (check()) { $('b-edit').hidden = false; start(clean()); } };
+$('b-edit').onclick = () => { $('b-edit').hidden = true; run++; stop(); $('b-snd').hidden = true; $('modal').hidden = true; show('make'); };
+
+function modal({ title, note, msg, img, ok, on }) {
+  $('m-title').textContent = title; $('m-note').textContent = note;
+  $('m-msg').hidden = !msg; $('m-msg').textContent = msg || ''; $('m-img').hidden = !img; if (img) $('m-img').src = img;
+  $('m-ok').hidden = !ok; $('m-ok').textContent = ok || ''; $('m-ok').onclick = on || null;
+  modal.back = document.activeElement; $('modal').hidden = false; $('m-close').focus();
+}
+$('m-close').onclick = () => { $('modal').hidden = true; if (modal.back) modal.back.focus(); };
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('modal').hidden) $('m-close').click(); });
+
+/* ── 받기 ── */
+let P, st, run = 0;                           // run: 미리보기를 닫으면 이전 판의 타이머를 무효로 한다
+const later = (f, ms) => { const r = run; setTimeout(() => r === run && f(), ms); };
+const rnd = a => a[Math.random() * a.length | 0];
+const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pose = n => n === 'pray' ? 'assets/kkami.png' : `assets/cat-${n}.webp`;
+['glare', 'guard', 'punch', 'cheer', 'tease', 'bow'].forEach(n => { pose[n] = new Image(); pose[n].src = pose(n); });   // 미리 받아 둔다
+
+/* ── 소리: 저작권이 끝난 옛 노래를 오락실 음색(사각파·삼각파)으로 그 자리에서 연주한다 ── */
+let ac, out, song = null, quiet = false;
+const HZ = n => 440 * 2 ** ((n - 69) / 12);
+function audio() { if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = quiet ? 0 : .5; out.connect(ac.destination); } ac.resume(); }
+function beep(note, t, len, type, vol) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = HZ(note);
+  g.gain.setValueAtTime(vol, t); g.gain.setValueAtTime(vol, t + len * .7); g.gain.linearRampToValueAtTime(0, t + len * .95); o.connect(g).connect(out); o.start(t); o.stop(t + len); return o;
+}
+// [음, 박] 멜로디와 마디별 베이스 근음
+const J1 = [64,1,64,1,64,2, 64,1,64,1,64,2, 64,1,67,1,60,1.5,62,.5, 64,4, 65,1,65,1,65,1.5,65,.5, 65,1,64,1,64,1,64,.5,64,.5];
+const A2 = [72,1.5,69,.5,69,1,65,1];
+const SONGS = {
+  jingle: { bpm: 208, mel: [...J1, 64,1,62,1,62,1,64,1, 62,2,67,2, ...J1, 67,1,67,1,65,1,62,1, 60,4], bass: [48,48,48,48,53,48,50,43,48,48,48,48,53,48,43,48], beat: 4, lead: 0 },
+  auld: { bpm: 104, mel: [60,1, 65,1.5,65,.5,65,1,69,1, 67,1.5,65,.5,67,1,69,1, 65,1.5,65,.5,69,1,72,1, 74,3,74,1, ...A2, 67,1.5,65,.5,67,1,69,1, 65,1.5,62,.5,62,1,60,1, 65,3,74,1,
+    ...A2, 67,1.5,65,.5,67,1,74,1, 72,1.5,69,.5,69,1,72,1, 74,3,74,1, ...A2, 67,1.5,65,.5,67,1,69,1, 65,1.5,62,.5,62,1,60,1, 65,3], bass: [41,48,41,46,41,48,46,41,41,48,41,46,41,48,46,41], beat: 4, lead: 1 },
+};
+function stop() { if (song) { clearTimeout(song.t); song.nodes.forEach(n => { try { n.stop(); } catch (e) {} }); song = null; } }
+function play(name) {
+  stop(); try { audio(); } catch (e) { return; }
+  const S = SONGS[name], me = song = { nodes: [] }, q = 60 / S.bpm, vol = name === 'jingle' ? .09 : .12;
+  const total = S.mel.reduce((a, x, i) => i % 2 ? a + x : a, 0);
+  (function loop(t0) {
+    if (song !== me) return; me.nodes = me.nodes.slice(-160);
+    let t = t0; for (let i = 0; i < S.mel.length; i += 2) { me.nodes.push(beep(S.mel[i] + 12, t, S.mel[i + 1] * q, 'square', vol)); t += S.mel[i + 1] * q; }
+    S.bass.forEach((b, k) => { for (let j = 0; j < 4; j++) { const at = S.lead + k * 4 + j; if (at < total) me.nodes.push(beep(b + (j % 2 ? 7 : 0), t0 + at * q, q * .8, 'triangle', .3)); } });
+    me.t = setTimeout(() => loop(t0 + total * q), (t0 + total * q - ac.currentTime - .4) * 1000);
+  })(ac.currentTime + .08);
+}
+function fx(notes, step, type = 'square', vol = .16) { try { audio(); notes.forEach((n, i) => [].concat(n).forEach(m => beep(m, ac.currentTime + i * step, i === notes.length - 1 ? step * 4 : step, type, vol))); } catch (e) {} }
+const fanfare = () => fx([67, 67, 67, [72, 64], [67, 60], [72, 64], [76, 72, 67, 60]], .13, 'square', .1);
+$('b-snd').onclick = () => { quiet = !quiet; if (out) out.gain.value = quiet ? 0 : .5; $('b-snd').textContent = quiet ? '소리 켜기' : '소리 끄기'; $('b-snd').setAttribute('aria-pressed', quiet); };
+document.addEventListener('visibilitychange', () => { if (ac) document.hidden ? ac.suspend() : ac.resume(); });
+
+/* ── 까미 찾기: 동그라미 15개, 20초, 잡을수록 빨리 숨는다 ── */
+const SEC = 20, HOLES = 15;
+const scene = id => ['s-intro', 's-game', 's-luck', 's-tarot'].forEach(x => $(x).hidden = x !== id);
+function start(d) {
+  run++; stop(); P = d; st = { n: 0, miss: 0, on: false, last: -1 };
+  show('play'); scene('s-intro'); $('b-snd').hidden = false;
+  $('i-title').textContent = `${josa(d.from, '이', '가')} ${d.to}에게 보낸 새해 인사`;
+  $('i-text').textContent = `${SEC}초 동안 까미를 잡아보세요. 끝나면 ${josa(d.from, '이', '가')} 쓴 메시지가 열립니다.`;
+}
+$('b-wake').onclick = () => {
+  scene('s-game'); play('jingle'); $('g-n').textContent = 0; $('g-say').textContent = '까미가 나오면 바로 누르세요';
+  $('holes').replaceChildren(...Array.from({ length: HOLES }, (_, i) => {
+    const h = el('button', 'hole'), m = el('img'); h.setAttribute('aria-label', `동그라미 ${i + 1}`); m.alt = ''; m.src = pose('glare'); m.draggable = false; h.append(m);
+    h.onpointerdown = e => { e.preventDefault(); tap(h); }; h.onclick = e => { if (!e.detail) tap(h); };
+    return h;
+  }));
+  st.on = true; later(pop, 700);
+  $('g-time').getAnimations().forEach(a => a.cancel()); $('g-time').animate([{ width: '100%' }, { width: '0%' }], { duration: SEC * 1000, delay: 700, fill: 'both' });
+  later(() => $('g-say').textContent = '5초 남았습니다', 700 + (SEC - 5) * 1000);
+  later(() => { st.on = false; $('g-say').textContent = '끝!'; later(luck, 700); }, 700 + SEC * 1000);
+};
+let bag = [], prev = '';                      // 일곱 포즈를 섞어 한 바퀴씩: 나올 때마다 직전과 다른 포즈
+function nextPose() {
+  if (!bag.length) { bag = ['pray', 'glare', 'guard', 'punch', 'cheer', 'tease', 'bow'].sort(() => Math.random() - .5); if (bag[0] === prev) bag.push(bag.shift()); }
+  return prev = bag.shift();
+}
+function pop() {
+  if (!st.on) return;
+  let i; do i = Math.random() * HOLES | 0; while (i === st.last); st.last = i;
+  const h = $('holes').children[i], stay = Math.max(430, 820 - st.n * 32) + Math.min(5, Math.max(0, st.miss - 2)) * 130;   // 연달아 놓치면 조금 봐준다
+  h.firstChild.src = pose(nextPose()); h.classList.add('up'); h.live = true;
+  later(() => {
+    if (!h.live) return;
+    h.classList.remove('up'); later(() => { if (h.live) { h.live = false; st.miss++; if (st.on && st.miss % 3 === 0) $('g-say').textContent = rnd(['방금 나왔다 들어갔습니다', '까미가 비웃는 중입니다', '손보다 꼬리가 빨랐습니다']); } }, 110);   // 막 숨는 순간까지는 잡은 걸로 친다
+  }, stay);
+  later(pop, stay + 190 + Math.random() * 260);
+}
+function tap(h) {
+  if (!st.on || !h.live) return;
+  h.live = false; st.n++; st.miss = 0; $('g-n').textContent = st.n;
+  h.firstChild.src = pose('cheer'); h.classList.add('up', 'hit'); later(() => h.classList.remove('up', 'hit'), 300);
+  $('g-say').textContent = rnd(['잡았다', '빠르다', '제법인데', '딱 걸렸다']);
+  fx([79 + st.n % 5, 86], .06); if (navigator.vibrate) navigator.vibrate(20);
+  const a = $('s-game').getBoundingClientRect(), b = h.getBoundingClientRect(), p = el('span', 'plus', '+1');
+  p.style.left = b.left - a.left + b.width / 2 - 16 + 'px'; p.style.top = b.top - a.top - 6 + 'px'; $('s-game').append(p);
+  p.animate([{ transform: 'none' }, { transform: 'translateY(-26px)', opacity: 0 }], { duration: 550 }).onfinish = () => p.remove();
+}
+
+/* ── 빵빠레와 행운 ── */
+// 점수 구간별 멘트: min 점 이상이면 그 묶음에서 하나씩 뽑는다 (높은 점수부터)
+const TIERS = [
+  { min: 16, rank: '전설의 손', who: ['누구보다 민첩한 당신에게', '까미보다 빠른 당신에게', '손이 눈보다 빠른 당신에게'], luck: ['당첨운을 보내요', '합격운을 보내요', '승진운을 보내요', '대박운을 보내요'] },
+  { min: 11, rank: '날쌘 손', who: ['기회를 놓치지 않는 당신에게', '눈치 백 단인 당신에게', '한번 마음먹으면 해내는 당신에게'], luck: ['재물운을 보내요', '귀인을 보내요', '좋은 소식을 보내요', '성공운을 보내요'] },
+  { min: 6, rank: '든든한 손', who: ['꾸준해서 믿음직한 당신에게', '포기를 모르는 당신에게', '갈수록 잘하는 당신에게'], luck: ['연애운을 보내요', '먹을 복을 보내요', '웃을 일을 보내요', '여행운을 보내요'] },
+  { min: 0, rank: '느긋한 손', who: ['느긋해서 복이 먼저 찾아오는 당신에게', '까미도 봐주고 싶은 당신에게', '서두르지 않는 멋진 당신에게'], luck: ['건강운을 보내요', '꿀잠을 보내요', '마음의 여유를 보내요', '늦게 오는 큰 복을 보내요'] },
+];
+const COLOR = [['산호색', '#ff7d5e'], ['황금색', '#e8ab1c'], ['초록색', '#2f9e62'], ['하늘색', '#58b7e8'], ['보라색', '#7a52cc'], ['분홍색', '#f58bb0'], ['남색', '#25357f'], ['빨간색', '#d93636'], ['민트색', '#5fd0b5'], ['흰색', '#ffffff'], ['갈색', '#8b5a3c'], ['은색', '#b9bfca']];
+function luck() {
+  stop(); scene('s-luck'); const T = st.tier = TIERS.find(x => st.n >= x.min), top = TIERS.indexOf(T); top < 3 ? fanfare() : fx([72, 76, 79], .16); if (navigator.vibrate) navigator.vibrate([40, 40, 40, 40, 120]);
+  st.card = rnd(P.cards); st.color = rnd(COLOR); const k = st.card[0];
+  $('l-cat').src = pose(k === 1 ? 'tease' : 'cheer'); $('l-cat').alt = k === 1 ? '놀리며 웃는 검은 고양이' : '만세 하는 검은 고양이';
+  $('l-score').textContent = `${st.n}점 · ${T.rank}`; $('l-who').textContent = rnd(T.who); $('l-luck').textContent = k === 1 ? '꽝을 보내요' : k === 2 ? '쿠폰을 보내요' : rnd(T.luck);
+  $('l-dot').style.background = st.color[1]; $('l-color').textContent = `당신의 ${YEAR} 행운의 색은 ${st.color[0]}`;
+  $('l-from').textContent = `${josa(P.from, '이', '가')} 숨겨둔 ${KIND[k]}`; $('l-text').textContent = st.card[1];
+  $('l-luck').focus({ preventScroll: true });
+  $('b-luck').disabled = true; later(() => $('b-luck').disabled = false, 500);      // 게임 중이던 손이 바로 누르지 않게
+  if (!calm) {
+    $('l-cat').animate([{ transform: 'scale(.2)' }, { transform: 'scale(1.18)', offset: .6 }, { transform: 'none' }], { duration: 520, easing: 'ease-out' });
+    for (let i = 0; i < [110, 80, 55, 30][top]; i++) {
+      const b = el('i'), a = Math.random() * 6.3, d = 120 + Math.random() * 260; b.style.background = rnd(['#ff7d5e', '#7a52cc', '#fff', '#2f9e62', '#58b7e8']); $('bits').append(b);
+      b.animate([{ transform: 'translate(0,0)' }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 90}px) rotate(${a * 200}deg)`, offset: .35, easing: 'ease-in' }, { transform: `translate(${Math.cos(a) * d * 1.2}px,75vh) rotate(${a * 500}deg)` }], { duration: 1700 + Math.random() * 1100, easing: 'cubic-bezier(.1,.8,.3,1)' }).onfinish = () => b.remove();
+    }
+  }
+}
+/* ── 새해 카드 한 장. 새해 인사라 죽음·악마·탑·매달린 사람은 뺐다 ── */
+const TAROT = [
+  [0, '바보', '새로 시작하기 좋은 해. 미뤄둔 일이 있다면 가볍게 첫발을 떼보세요.'],
+  [1, '마법사', '가진 재주가 빛을 보는 해. 필요한 건 이미 손안에 있습니다.'],
+  [2, '여사제', '직감이 잘 맞는 해. 마음이 조용히 하는 말을 믿어보세요.'],
+  [3, '여황제', '풍요로운 해. 정성 들인 일과 사람이 넉넉한 열매로 돌아옵니다.'],
+  [4, '황제', '자리를 단단히 잡는 해. 스스로 정한 원칙이 든든한 힘이 됩니다.'],
+  [5, '교황', '좋은 스승과 어른을 만나는 해. 조언 한마디가 길을 열어줍니다.'],
+  [6, '연인', '마음이 통하는 해. 소중한 사람과 더 가까워집니다.'],
+  [7, '전차', '밀고 나가면 이기는 해. 방향만 정하면 속도가 붙습니다.'],
+  [8, '힘', '부드러움이 이기는 해. 참고 다독인 일이 결국 풀립니다.'],
+  [9, '은둔자', '나를 돌보는 해. 혼자 보내는 시간이 뜻밖의 답을 줍니다.'],
+  [10, '운명의 수레바퀴', '흐름이 바뀌는 해. 기다리던 기회가 돌아서 찾아옵니다.'],
+  [11, '정의', '애쓴 만큼 돌려받는 해. 미뤄둔 결정이 깔끔하게 정리됩니다.'],
+  [14, '절제', '균형을 찾는 해. 일과 쉼이 알맞게 섞여 몸도 마음도 편해집니다.'],
+  [17, '별', '바라던 일에 가까워지는 해. 작은 소원부터 하나씩 빌어보세요.'],
+  [18, '달', '느낌이 깊어지는 해. 서두르지 않으면 흐릿하던 일이 또렷해집니다.'],
+  [19, '태양', '환하게 웃는 해. 하는 일마다 볕이 들고 좋은 소식이 따릅니다.'],
+  [20, '심판', '다시 기회가 오는 해. 접어둔 꿈을 꺼내보기 좋습니다.'],
+  [21, '세계', '하나를 완성하는 해. 오래 해온 일이 보기 좋게 마무리됩니다.'],
+];
+$('b-luck').onclick = () => {
+  scene('s-tarot'); st.tarot = rnd(TAROT); $('t-img').src = `/major_${st.tarot[0]}.webp`; $('t-img').alt = '';
+  $('t-say').textContent = '너를 위한 카드를 뽑았어!!'; $('t-hint').hidden = false; $('t-told').hidden = true;
+  const c = $('t-card'); c.classList.remove('open'); c.disabled = false; $('b-letter').style.visibility = 'hidden'; fx([76, 79, 83, 88], .07, 'triangle', .3);
+  if (!calm) c.animate([{ transform: 'translateY(60vh) rotate(25deg)' }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.2,.9,.3,1)' });
+};
+$('t-card').onclick = () => {
+  $('t-card').disabled = true; $('t-card').classList.add('open'); fx([72, 76, 79, 84], .09, 'triangle', .3);
+  later(() => {
+    $('t-say').textContent = `${YEAR}는 이런 해야!`.replace('내년는', '내년은'); $('t-hint').hidden = true; $('t-told').hidden = false;
+    $('t-img').alt = st.tarot[1] + ' 카드'; $('t-name').textContent = st.tarot[1]; $('t-text').textContent = st.tarot[2]; $('t-name').focus({ preventScroll: true });
+    $('b-letter').textContent = `${josa(P.from, '이', '가')} 쓴 메시지 보기`; $('b-letter').style.visibility = '';
+  }, 600);
+};
+$('b-letter').onclick = () => {
+  play('auld');
+  $('e-letter').textContent = P.letter; $('e-sig').textContent = P.from + ' 씀';
+  $('e-time').textContent = `${st.n}점 · ${st.tier.rank}`; $('e-tarot').textContent = st.tarot[1]; $('e-card').textContent = `${KIND[st.card[0]]} · ${st.card[1]}`; $('e-color').textContent = st.color[0];
+  $('b-reply').textContent = st.card[0] === 1 ? `${P.from}에게 복수하기` : `${P.from}에게도 까미 보내기`;
+  show('end');
+};
+$('b-reply').onclick = () => {
+  if (!$('b-edit').hidden) { $('b-edit').click(); return; }   // 미리보기에서는 쓰던 내용으로 돌아간다
+  stop(); const to = P.from, from = P.to, mood = st.card[0] === 1 ? 4 : 0;
+  if (location.hash) history.pushState(null, '', location.pathname);
+  $('b-edit').hidden = $('b-snd').hidden = true; D = { ...clone(mood), to, from }; form(); show('make'); count('make');
+};
+
+/* ── 결과 이미지 (스토리 크기 1080×1920) ── */
+const load = s => new Promise((r, j) => { const i = new Image(); i.onload = () => r(i); i.onerror = j; i.src = s; });
+function wrap(x, t, w) { const out = []; let l = ''; for (const word of t.split(' ')) { let cand = l ? l + ' ' + word : word; if (x.measureText(cand).width <= w) { l = cand; continue; } if (l) out.push(l); l = ''; for (const c of word) { if (x.measureText(l + c).width > w) { out.push(l); l = ''; } l += c; } } out.push(l); return out; }
+async function poster() {
+  const all = P.from + P.to + st.card[1] + st.color[0] + st.tarot[1] + st.tier.rank;
+  const [lumi, kk] = await Promise.all([load('/lumi-happy.webp'), load('assets/cat-bow.webp'), document.fonts.load('80px Jua', all + '새해 까미 꽝 덕담 쿠폰').catch(() => {})]);
+  const c = el('canvas'); c.width = 1080; c.height = 1920; const x = c.getContext('2d');
+  const g = x.createLinearGradient(0, 0, 0, 1920); g.addColorStop(0, '#ff9b6b'); g.addColorStop(.5, '#ffd08a'); g.addColorStop(1, '#fff6e4'); x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.fillStyle = '#fff0b8'; x.beginPath(); x.arc(540, 790, 330, 0, 7); x.fill();
+  x.textAlign = 'center'; x.fillStyle = '#241646';
+  const fit = (t, y, size, w = 940) => { x.font = size + 'px Jua, sans-serif'; const m = x.measureText(t).width; if (m > w) x.font = size * w / m + 'px Jua, sans-serif'; x.fillText(t, 540, y); };
+  fit(`${P.to}의 까미 찾기`, 250, 92); fit(`${st.n}점 ${st.tier.rank}`, 360, 92);
+  x.drawImage(lumi, 250, 460, 360, 649); const kh = 480, kw = kh * kk.width / kk.height; x.drawImage(kk, 710 - kw / 2, 1109 - kh, kw, kh);
+  x.fillStyle = '#fffdf7'; x.beginPath(); x.roundRect ? x.roundRect(90, 1090, 900, 480, 36) : x.rect(90, 1090, 900, 480); x.fill();
+  x.fillStyle = ['#6d4bc3', '#241646', '#c8432a'][st.card[0]]; fit(`${josa(P.from, '이', '가')} 숨겨둔 ${KIND[st.card[0]]}`, 1190, 54, 800);
+  x.fillStyle = '#241646'; x.font = '76px Jua, sans-serif'; const ls = wrap(x, st.card[1], 790); ls.forEach((l, i) => x.fillText(l, 540, 1335 - (ls.length - 1) * 44 + i * 92));
+  x.fillStyle = '#65557f'; fit(`새해 카드 ${st.tarot[1]} · 행운의 색 ${st.color[0]}`, 1510, 42, 800);
+  x.fillStyle = '#241646'; fit(YEAR + ' 운은 별빛타로 인스타에서', 1690, 60); fit(IG, 1775, 60);
+  return new Promise(r => c.toBlob(b => r([b, c.toDataURL('image/png')]), 'image/png'));
+}
+$('b-img').onclick = async () => {
+  try {
+    const [blob, url] = await poster(), file = new File([blob], 'kkami-2027.png', { type: 'image/png' });
+    const can = navigator.canShare && navigator.canShare({ files: [file] });
+    modal({ title: '스토리에 올려보세요', note: `이미지를 길게 누르면 저장됩니다. ${IG}을 태그하면 별빛타로가 보러 갑니다.`, img: url, ok: can ? '이미지 공유하기' : '이미지 내려받기',
+      on: async () => { if (can) { try { await navigator.share({ files: [file] }); } catch (e) {} return; } const a = el('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); } });
+  } catch (e) { toast('이미지를 만들지 못했습니다. 화면을 캡처해 주세요.'); }
+};
+
+/* ── 방문 수: 기존 visitDays 카운터에 유입 코드만 다르게 (nycard_open 받음, nycard_make 만듦, nycard_ig 인스타 클릭) ── */
+let fb;
+async function count(what) {
+  if (!location.hostname.endsWith('.vercel.app')) return;     // 로컬 시험은 세지 않는다
+  try {
+    const src = 'nycard_' + what, day = new Date(Date.now() + 9 * 36e5).toISOString().slice(0, 10), key = src + day;
+    if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1');
+    fb = fb || Promise.all([import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'), import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')]);
+    const [A, F] = await fb, app = A.getApps()[0] || A.initializeApp({ apiKey: 'AIzaSyDZpaTev88ouglNnKYGzglC-xubhmbonig', projectId: 'club-member-admin-807f9', appId: '1:850870746617:web:b223c1b0c3d61adaf65128' });
+    await F.setDoc(F.doc(F.getFirestore(app), 'visitDays', day + '_' + src), { day, src, n: F.increment(1) }, { merge: true });
+  } catch (e) { console.warn('방문 기록 실패:', e.message); }
+}
+$('a-ig').addEventListener('click', () => count('ig'));
+
+function route() {
+  $('b-edit').hidden = true; $('modal').hidden = true;
+  const h = location.hash.slice(1), d = h && decode(h);
+  if (d) { start(d); count('open'); return; }
+  run++; stop(); $('b-snd').hidden = true; form(); show('make'); count('make'); if (h) toast('링크가 잘려서 열 수 없습니다. 새로 만들어 보세요.');
+}
+addEventListener('hashchange', route); addEventListener('popstate', route);
+route();
+</script>
+</body>
+</html>
