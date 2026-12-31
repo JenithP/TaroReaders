@@ -161,6 +161,7 @@ textarea.in{min-height:132px;resize:vertical;font-family:'Nanum Pen Script',curs
   <div class="sec"><h2>숨겨둘 선물 세 개</h2><p class="hint">게임이 끝나면 이 중 하나가 나옵니다. <b id="odds"></b><br>덕담·꽝·쿠폰을 고르고, 여기에 맞는 메시지를 적어주세요!!</p><div id="slots"></div></div>
   <div class="sec"><h2>마지막에 보여줄 송년 메시지</h2><p class="hint">꽝이 나와도 이 메시지는 꼭 보입니다.</p>
     <textarea class="in" id="f-letter" maxlength="150" aria-label="송년 메시지"></textarea><p class="cnt" id="cnt"></p></div>
+  <div class="sec" id="other" hidden><button class="btn sub" id="b-other">문자·인스타 등 다른 방법으로 보내기</button></div>
   <div class="bar"><button class="btn sub" id="b-try">미리 해보기</button><button class="btn" id="b-send">까미 보내기</button></div>
 </section>
 
@@ -312,13 +313,33 @@ async function copy(t) {
   const a = el('textarea'); a.value = t; a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.append(a); a.select();
   let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok;
 }
-$('b-send').onclick = async () => {
+/* ── 보내기: 카카오 JavaScript 키가 있으면 카톡 친구 목록(검색 가능)을 바로 열고, 없으면 휴대폰 공유 창이나 복사로 보낸다 ──
+   키는 developers.kakao.com 의 'JavaScript 키' (공개되어도 되는 키). 같은 곳에 사이트 주소를 등록해야 열린다. */
+const KAKAO_KEY = '';
+if (KAKAO_KEY) {
+  const k = el('script'); k.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.1/kakao.min.js'; k.crossOrigin = 'anonymous';
+  k.integrity = 'sha384-OL+ylM/iuPLtW5U3XcvLSGhE8JzReKDank5InqlHGWPhb4140/yrBw0bg0y7+C9J';
+  k.onload = () => { try { Kakao.init(KAKAO_KEY); $('b-send').textContent = '카톡으로 보내기'; $('other').hidden = false; } catch (e) { console.warn('카카오 준비 실패:', e.message); } };
+  document.head.append(k);
+}
+function parcel() {
+  const d = clean(); return { d, url: location.origin + location.pathname + '#' + encode(d), text: `${d.to}, ${josa(d.from, '이', '가')} 까미를 보냈어. 게임을 끝내야 메시지가 열린대.` };
+}
+async function sendAny() {
   if (!check()) return;
-  const d = clean(), url = location.origin + location.pathname + '#' + encode(d);
-  const text = `${d.to}, ${josa(d.from, '이', '가')} 까미를 보냈어. 게임을 끝내야 메시지가 열린대.`;
+  const { d, url, text } = parcel();
   if (navigator.share) { try { await navigator.share({ text, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
   const msg = text + '\n' + url, ok = await copy(msg);
   modal({ title: ok ? '복사했습니다' : '아래 내용을 복사하세요', note: `${d.to}님과의 대화방에 붙여넣으면 까미가 출발합니다.`, msg, ok: '다시 복사하기', on: async () => toast(await copy(msg) ? '복사했습니다' : '글을 길게 눌러 복사하세요') });
+}
+$('b-other').onclick = sendAny;
+$('b-send').onclick = () => {
+  if ($('other').hidden) return sendAny();
+  if (!check()) return;
+  const { d, url } = parcel(), link = { mobileWebUrl: url, webUrl: url };
+  try {
+    Kakao.Share.sendDefault({ objectType: 'feed', content: { title: `${d.to}, ${josa(d.from, '이', '가')} 까미를 보냈어!`, description: '게임을 끝내야 메시지가 열려요', imageUrl: 'https://starrytarotcom.vercel.app/outputs/new-year-card/og.png', link }, buttons: [{ title: '까미 잡으러 가기', link }] });
+  } catch (e) { console.warn('카톡 공유 실패:', e.message); sendAny(); }
 };
 $('b-try').onclick = () => { if (check()) { $('b-edit').hidden = false; start(clean()); } };
 $('b-edit').onclick = () => { $('b-edit').hidden = true; run++; stop(); $('b-snd').hidden = true; $('modal').hidden = true; show('make'); };
@@ -500,13 +521,13 @@ $('t-card').onclick = () => {
     $('b-letter').textContent = `${josa(P.from, '이', '가')} 쓴 메시지 보기`; $('b-letter').style.visibility = '';
   }, 600);
 };
-$('b-letter').onclick = () => {
-  play('auld');
+$('b-letter').onclick = () => { play('auld'); ending(); };
+function ending() {
   $('e-letter').textContent = P.letter; $('e-sig').textContent = P.from + ' 씀';
   $('e-time').textContent = `${st.n}점 · ${st.tier.rank}`; $('e-tarot').textContent = st.tarot[1]; $('e-card').textContent = `${KIND[st.card[0]]} · ${st.card[1]}`; $('e-color').textContent = st.color[0];
   $('b-reply').textContent = st.card[0] === 1 ? `${P.from}에게 복수하기` : `${P.from}에게도 까미 보내기`;
   show('end');
-};
+}
 $('b-reply').onclick = () => {
   if (!$('b-edit').hidden) { $('b-edit').click(); return; }   // 미리보기에서는 쓰던 내용으로 돌아간다
   stop(); const to = P.from, from = P.to, mood = st.card[0] === 1 ? 4 : 0;
@@ -534,13 +555,39 @@ async function poster() {
   x.fillStyle = '#241646'; fit(YEAR + ' 운은 별빛타로 인스타에서', 1690, 60); fit(IG, 1775, 60);
   return new Promise(r => c.toBlob(b => r([b, c.toDataURL('image/png')]), 'image/png'));
 }
+/* 저장: 아이폰은 공유 창의 '이미지 저장', 그 밖에는 바로 내려받기.
+   카톡·인스타 안에서 열린 화면은 내려받기를 막으므로, 결과를 주소의 # 뒤에 붙여 진짜 브라우저에서 다시 연다. */
+const UA = navigator.userAgent, IOS = /iP(hone|ad|od)/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1);
+const KT = /KAKAOTALK/i.test(UA), INAPP = KT || /Instagram|FBAN|FBAV|FB_IAB|NAVER\(inapp|DaumApps|\bLine\/|; wv\)/i.test(UA);
+const resultUrl = () => location.origin + location.pathname + '#' + encode(P) + '~' + [st.n, P.cards.indexOf(st.card), COLOR.indexOf(st.color), TAROT.indexOf(st.tarot)].join('.');
+function openOutside(url) {
+  location.href = KT ? 'kakaotalk://web/openExternal?url=' + encodeURIComponent(url)
+    : IOS ? url.replace(/^https:/, 'x-safari-https:')
+    : url.replace(/^https?:/, 'intent:') + '#Intent;scheme=https;action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;end';
+}
+function reopen(d, t) {                       // 브라우저에서 다시 열린 결과: 게임 없이 마지막 화면과 저장 창을 보여준다
+  const [n, c, k, a] = t.split('.').map(Number);
+  if (!(n >= 0 && n < 100) || !d.cards[c] || !COLOR[k] || !TAROT[a]) return false;
+  run++; stop(); P = d; st = { n, card: d.cards[c], color: COLOR[k], tarot: TAROT[a], tier: TIERS.find(x => n >= x.min) };
+  ending(); $('b-img').click(); return true;
+}
 $('b-img').onclick = async () => {
+  if ($('b-img').disabled) return; $('b-img').disabled = true;
   try {
     const [blob, url] = await poster(), file = new File([blob], 'kkami-2027.png', { type: 'image/png' });
-    const can = navigator.canShare && navigator.canShare({ files: [file] });
-    modal({ title: '스토리에 올려보세요', note: `이미지를 길게 누르면 저장됩니다. ${IG}을 태그하면 별빛타로가 보러 갑니다.`, img: url, ok: can ? '이미지 공유하기' : '이미지 내려받기',
-      on: async () => { if (can) { try { await navigator.share({ files: [file] }); } catch (e) {} return; } const a = el('a'); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); } });
+    const share = IOS && navigator.canShare && navigator.canShare({ files: [file] }), outside = !share && INAPP;
+    const how = share ? "아래 버튼을 누르고 '이미지 저장'을 고르면 사진 앱에 들어갑니다."
+      : outside ? '이 화면에서는 저장이 막혀 있어 인터넷 창으로 옮겨 갑니다. 거기서 저장 버튼을 한 번 더 눌러주세요.'
+      : "아래 버튼을 누르면 휴대폰에 저장됩니다. 갤러리의 '다운로드' 앨범에서 찾을 수 있습니다.";
+    modal({ title: '스토리에 올려보세요', note: `${how} ${IG}을 태그하면 별빛타로가 보러 갑니다.`, img: url, ok: outside ? '인터넷 창에서 저장하기' : '갤러리에 저장',
+      on: async () => {
+        if (outside) return openOutside(resultUrl());
+        if (share) { try { await navigator.share({ files: [file] }); } catch (e) { if (e.name !== 'AbortError') toast('이미지를 길게 눌러 저장해 주세요.'); } return; }
+        const a = el('a'), u = URL.createObjectURL(blob); a.href = u; a.download = file.name; document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 60000);
+        toast('저장을 시작했습니다');
+      } });
   } catch (e) { toast('이미지를 만들지 못했습니다. 화면을 캡처해 주세요.'); }
+  $('b-img').disabled = false;
 };
 
 /* ── 방문 수: 기존 visitDays 카운터에 유입 코드만 다르게 (nycard_open 받음, nycard_make 만듦, nycard_ig 인스타 클릭) ── */
@@ -559,7 +606,8 @@ $('a-ig').addEventListener('click', () => count('ig'));
 
 function route() {
   $('b-edit').hidden = true; $('modal').hidden = true;
-  const h = location.hash.slice(1), d = h && decode(h);
+  const [h, back] = location.hash.slice(1).split('~'), d = h && decode(h);
+  if (d && back && reopen(d, back)) return;
   if (d) { start(d); count('open'); return; }
   run++; stop(); $('b-snd').hidden = true; form(); show('make'); count('make'); if (h) toast('링크가 잘려서 열 수 없습니다. 새로 만들어 보세요.');
 }
