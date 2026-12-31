@@ -315,7 +315,7 @@ async function copy(t) {
 }
 /* ── 보내기: 카카오 JavaScript 키가 있으면 카톡 친구 목록(검색 가능)을 바로 열고, 없으면 휴대폰 공유 창이나 복사로 보낸다 ──
    키는 developers.kakao.com 의 'JavaScript 키' (공개되어도 되는 키). 같은 곳에 사이트 주소를 등록해야 열린다. */
-const KAKAO_KEY = '';
+const KAKAO_KEY = '719e09f6a37a6bc95d41a23087da2225';
 if (KAKAO_KEY) {
   const k = el('script'); k.src = 'https://t1.kakaocdn.net/kakao_js_sdk/2.8.1/kakao.min.js'; k.crossOrigin = 'anonymous';
   k.integrity = 'sha384-OL+ylM/iuPLtW5U3XcvLSGhE8JzReKDank5InqlHGWPhb4140/yrBw0bg0y7+C9J';
